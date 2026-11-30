@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9e1430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Droit S7 — Révisions</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Droit S7">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, studieux, net — un outil qu'on ouvre 30 fois par jour
+   IDEA: la robe rouge du magistrat bordée d'hermine
+   PICTURE: la carte-question elle-même ; à l'accueil, le grand cadran de la moyenne
+   COLOUR and TYPE: rouge robe #9e1430 dominant, papier blanc, encre noire ; Literata + Public Sans
+   LAYOUT: une colonne mobile de 680px max, barre d'onglets en bas */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121114);--panel:light-dark(#f6f4f2,#1d1b20);--line:light-dark(#e4e0dc,#332f36);
+--ink:light-dark(#17151a,#f1eef0);--mute:light-dark(#625c66,#aaa3ad);
+--robe:#9e1430;--robe2:light-dark(#7d0f25,#c22a47);--ok:light-dark(#15703f,#4cc285);--okbg:light-dark(#e6f4ec,#173226);
+--ko:light-dark(#b42318,#ff7b6e);--kobg:light-dark(#fdecea,#3a1c1a);--sel:light-dark(#efe9ff,#2a2440);--selb:light-dark(#4b3aa8,#a898ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--selb);outline-offset:2px}
+.top{background:var(--robe);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,18px) 18px}
+.top h1{font-size:clamp(26px,6vw,34px)}
+.top p{margin:4px 0 0;opacity:.85;font-size:14px}
+.ermine{height:16px;background-color:#fbfaf7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M7 3c1 2 1 4 0 6l-2 4h4l-2-4c-1-2-1-4 0-6zM21 1c1 2 1 3 0 5l-1.5 3h3L21 6c-1-2-1-3 0-5z' fill='%23111'/%3E%3C/svg%3E");border-bottom:1px solid var(--line)}
+main{max-width:680px;margin:0 auto;padding:20px max(4vw,16px) 24px}
+.sec{margin-top:26px}.sec>h2{font-size:22px;margin-bottom:12px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:108px}
+.tile b{font-family:Literata,serif;font-size:19px}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.main{background:var(--robe);color:#fff;border-color:transparent;grid-column:1/-1;min-height:0}
+.tile.main span{color:#ffe3e8}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.dial{width:132px;height:132px;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .v b{font-family:Literata,serif;font-size:36px;line-height:1}
+.dial .v small{font-size:12px;color:var(--mute)}
+.kv{display:grid;gap:6px;font-size:14px}.kv div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.btn.pri{background:var(--robe);color:#fff;border-color:transparent}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 140px}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);width:100%}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-content:center;background:var(--robe);color:#fff;font-family:Literata,serif;font-weight:700}
+.li b{display:block}.li small{color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* quiz */
+.qhead .back{display:inline}.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--robe);transition:width .3s}
+.qtag{display:inline-block;font-size:12px;font-weight:600;color:var(--robe2);margin-bottom:8px}
+.qtext{font-family:Literata,serif;font-size:clamp(20px,5vw,24px);line-height:1.25;margin:0 0 18px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;text-align:left;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);min-height:52px;line-height:1.4}
+.opt .k{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-content:center;font-size:13px;font-weight:700}
+.opt.sel{border-color:var(--selb);background:var(--sel)}.opt.sel .k{background:var(--selb);color:#fff;border-color:transparent}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.good .k{background:var(--ok);color:#fff;border-color:transparent}
+.opt.bad{border-color:var(--ko);background:var(--kobg)}.opt.bad .k{background:var(--ko);color:#fff;border-color:transparent}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.expl b.okt{color:var(--ok)}.expl b.kot{color:var(--ko)}
+.lvl{display:inline-flex;gap:3px;vertical-align:middle}.lvl i{width:8px;height:8px;border-radius:50%;background:var(--line)}.lvl i.on{background:var(--ok)}
+.actions{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));padding:14px 0 4px;background:linear-gradient(transparent,var(--bg) 30%);display:grid;gap:8px}
+.score{text-align:center;padding:22px 16px}
+.score b{display:block;font-family:Literata,serif;font-size:clamp(52px,16vw,72px);line-height:1;color:var(--robe2)}
+.rev{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.rev .t{font-weight:600;margin-bottom:6px}
+.rev .a{font-size:14px;margin:2px 0}
+.rev .a.ok{color:var(--ok)}.rev .a.ko{color:var(--ko)}
+.rev .e{font-size:13px;color:var(--mute);margin-top:6px}
+/* fiche */
+.fiche h3{font-size:19px;margin:24px 0 8px;color:var(--robe2)}
+.fiche p,.fiche li{font-size:15.5px}
+.fiche ul,.fiche ol{padding-left:20px;margin:6px 0}.fiche li{margin:4px 0}
+.fiche table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;display:block;overflow-x:auto}
+.fiche th,.fiche td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.fiche th{background:var(--panel)}
+.fig{position:relative;height:190px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hist{display:grid;gap:6px}.hist div{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--panel)}
+.hist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.back{display:block;background:none;border:0;padding:8px 0;color:var(--mute);font-weight:600;min-height:44px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;min-height:62px;display:grid;place-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);padding:6px 2px}
+nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--robe2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:20px}
+.modal .card{max-width:380px;background:var(--bg)}
+.sync{font-size:12px;color:var(--mute);text-align:center;margin-top:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:380px){.hero{grid-template-columns:1fr;justify-items:center}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Droit S7</h1><p id="sub">Révisions — 6 chapitres</p></header>
+<div class="ermine" aria-hidden="true"></div>
+<main id="app"></main>
+<nav class="tabs" aria-label="Navigation">
+<button data-go="accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Accueil</button>
+<button data-go="fiches"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>Fiches</button>
+<button data-go="entrainement"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Entraîner</button>
+<button data-go="tests"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9l2 2 4-4M8 15h8"/></svg>QCM notés</button>
+<button data-go="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Scores</button>
+</nav>
+<div id="modal"></div>
+<script>
+// Banque de questions : [chapitre, question, [bonne réponse, ...mauvaises], explication]
+const CHAPS = [
+  {n:1, t:"Définition et finalité du droit", s:"Droit objectif/subjectif, caractères de la règle, branches"},
+  {n:2, t:"Les sources du droit", s:"Hiérarchie des normes, loi, UE, contrôles"},
+  {n:3, t:"L'organisation de la justice", s:"Ordres, juridictions, compétence, degrés"},
+  {n:4, t:"L'action en justice", s:"Capacité, intérêt, qualité, délais, avocat"},
+  {n:5, t:"Les MARD", s:"Conciliation, médiation, transaction, arbitrage"},
+  {n:6, t:"La preuve des droits", s:"Charge, objet, modes, loyauté"}
+];
+
+const Q = [
+// ---------- CHAPITRE 1 ----------
+[1,"Le droit objectif désigne :",["L'ensemble des règles de conduite obligatoires, sanctionnées par l'autorité publique, qui organisent la vie en société","Une prérogative individuelle reconnue à une personne","L'ensemble des décisions rendues par la Cour de cassation","Les principes moraux partagés par un groupe"],"Droit objectif = l'ensemble des règles (loi, coutume…) applicables dans un État, sanctionnées par l'autorité publique. On parle aussi de droit positif."],
+[1,"Le droit subjectif désigne :",["Une prérogative individuelle reconnue à un sujet de droit par le droit objectif","L'ensemble des règles applicables dans un État","L'opinion personnelle d'un juge","Une règle morale propre à chaque individu"],"Les droits subjectifs sont les prérogatives individuelles (facultés, activités permises) que la règle de droit objectif reconnaît aux sujets de droit."],
+[1,"Un citoyen de 19 ans va voter aux élections. Son droit de vote est ici :",["Un droit subjectif","Le droit objectif","Une règle supplétive","Une règle morale"],"La règle qui accorde le vote aux majeurs relève du droit objectif ; une fois la personne majeure, ce droit devient un droit subjectif attaché à elle."],
+[1,"L'ensemble des règles de droit applicables dans un État est aussi appelé :",["Le droit positif","Le droit naturel","La doctrine","La jurisprudence"],"Le droit objectif est aussi appelé droit positif."],
+[1,"Les droits subjectifs se divisent en deux catégories :",["Droits patrimoniaux et droits extrapatrimoniaux","Droits publics et droits privés","Droits nationaux et internationaux","Droits impératifs et supplétifs"],"Le cours distingue droits patrimoniaux (évaluables en argent) et extrapatrimoniaux."],
+[1,"L'article 544 du Code civil, qui définit la propriété, est un exemple de :",["Règle de droit objectif établissant un droit subjectif (le droit de propriété)","Règle morale","Règle supplétive","Source indirecte du droit"],"L'art. 544 est une règle de droit objectif qui fonde un droit subjectif essentiel : le droit de propriété."],
+[1,"L'article L2 du Code électoral (sont électeurs les Français de 18 ans accomplis…) illustre surtout le caractère :",["Général et impersonnel de la règle de droit","Supplétif de la règle de droit","Moral de la règle de droit","Dispositif de la règle de droit"],"Il s'applique à toutes les personnes qui remplissent les conditions, sans viser personne en particulier : règle générale et impersonnelle."],
+[1,"Le fait que les mineurs ne votent pas est-il contraire au caractère général de la règle de droit ?",["Non : une distinction est possible lorsqu'elle est justifiée par une situation différente (âge, discernement)","Oui, c'est une exception illégale","Oui, mais la Constitution le tolère","Non, car la règle de droit n'est jamais générale"],"La généralité n'interdit pas des distinctions justifiées par des situations différentes."],
+[1,"Une règle supplétive est une règle qui :",["S'applique en l'absence de volonté contraire des personnes concernées","S'impose en toute circonstance","Ne s'applique que si les personnes manifestent leur volonté en ce sens","Ne concerne que les commerçants"],"Supplétive = elle s'applique à défaut de volonté contraire. Celle qui ne s'applique que sur manifestation de volonté est dite dispositive."],
+[1,"Sans contrat de mariage, les époux sont soumis à la communauté réduite aux acquêts. Il s'agit d'une règle :",["Supplétive","Impérative","Dispositive","Morale"],"Elle s'applique sauf volonté contraire des époux : règle supplétive."],
+[1,"Des époux choisissent la séparation de biens par contrat de mariage. Cette règle est dite :",["Dispositive","Impérative","Supplétive","Coutumière"],"Les règles dispositives ne s'appliquent que lorsque les personnes manifestent leur volonté en ce sens."],
+[1,"L'obligation de payer ses impôts est une règle :",["Impérative","Supplétive","Dispositive","Morale"],"On ne peut pas y déroger : elle doit être exécutée en toute circonstance."],
+[1,"Laquelle N'EST PAS une forme de sanction juridique citée dans le cours ?",["Le remords","La punition","La réparation","L'exécution forcée"],"Le remords est une sanction morale interne. Les sanctions juridiques : punition, réparation, exécution forcée (et nullité, dommages et intérêts…)."],
+[1,"L'exécution forcée consiste à :",["Obliger une personne à exécuter ce à quoi elle est tenue, notamment par contrat","Punir l'auteur pour dissuader les autres","Annuler un acte juridique","Réparer un dommage par des dommages et intérêts"],"Elle oblige à exécuter l'obligation (ex. : ce à quoi on s'est engagé dans un contrat)."],
+[1,"« Nul ne peut se faire justice à lui-même » signifie que :",["La sanction de la règle de droit ne peut être mise en œuvre que par une action en justice","Chacun peut sanctionner celui qui viole une règle","La morale prime sur le droit","Seuls les avocats peuvent agir en justice"],"Seule l'autorité publique peut sanctionner : il faut passer par une action en justice."],
+[1,"La sécurité juridique exige que les règles de droit :",["Soient stables, sans pour autant être immuables","Ne changent jamais","Changent chaque année","Soient toujours supplétives"],"Il faut pouvoir prévoir les conséquences de ses actes (stabilité), mais le droit doit évoluer avec la société."],
+[1,"Quels exemples le cours donne-t-il de l'évolution du droit avec la société ?",["Droit de vote des femmes (1944) et mariage des couples de même sexe (2013)","Code civil (1804) et Constitution (1958)","RGPD (2016) et CSRD (2022)","Abolition de l'esclavage (1848) et laïcité (1905)"],"Ces deux exemples illustrent le caractère permanent mais évolutif de la règle de droit."],
+[1,"Quelle est la sanction d'une règle morale ?",["Une sanction informelle : remords ou désapprobation du groupe","Une amende","Une peine de prison","La nullité de l'acte"],"La morale n'est pas sanctionnée par l'autorité publique, seulement de façon interne (remords) ou externe (désapprobation)."],
+[1,"La prescription (plus de poursuites ou de dette après un délai) est citée comme exemple de :",["Règle de droit pouvant sembler contraire à la morale","Règle de droit directement inspirée de la morale","Règle déontologique","Règle religieuse"],"On pourrait penser moralement que toute faute doit être sanctionnée et toute dette remboursée."],
+[1,"L'abolition de la peine de mort (loi du 9 octobre 1981) illustre :",["Le droit qui fait évoluer la morale et les valeurs de la société","La morale qui inspire le droit","Une règle supplétive","Une règle coutumière"],"L'opinion était divisée en 1981 ; depuis, l'abolition est largement admise : le législateur a influencé les valeurs."],
+[1,"La notion de bonne foi dans les contrats est un exemple de :",["Règle de droit inspirée de la morale","Règle contraire à la morale","Règle de droit public","Règle de procédure"],"Exécuter loyalement et honnêtement ses obligations : principe moral repris par le droit."],
+[1,"L'éthique se rapproche de la déontologie, qui correspond à :",["L'ensemble des règles et devoirs régissant une profession","L'ensemble des lois pénales","La morale religieuse","Les décisions des juges"],"L'éthique vise des principes de conduite dans le contexte d'une profession ; la déontologie en est l'ensemble des règles et devoirs."],
+[1,"La trêve hivernale des expulsions locatives illustre la finalité du droit qui consiste à :",["Protéger les individus les uns contre les autres","Protéger l'individu contre lui-même","Protéger contre les abus de la société","Exprimer des valeurs"],"Le droit évite que le plus fort l'emporte toujours sur le plus faible."],
+[1,"L'interdiction de vendre le corps humain (Code civil) illustre la finalité qui consiste à :",["Protéger l'individu contre lui-même","Protéger les individus les uns contre les autres","Assurer la sécurité des biens","Organiser l'État"],"Le droit protège aussi l'individu contre lui-même."],
+[1,"« Nul ne peut être puni pour un crime ou un délit non prévu par la loi » illustre la protection :",["Des individus contre les abus de la société","De l'individu contre lui-même","Des biens","De l'environnement"],"Les institutions doivent respecter les règles fixées au préalable par le législateur."],
+[1,"Le premier objectif du droit est :",["D'assurer la sécurité des personnes et de leurs biens","D'enrichir l'État","De punir","D'imposer une religion"],"Il procure stabilité et moyens de se protéger."],
+[1,"Le droit public a pour objectif premier :",["La satisfaction de l'intérêt général","La conciliation des intérêts privés","La protection du consommateur","La liberté contractuelle"],"Il régit les rapports impliquant des personnes publiques ; il est souvent impératif."],
+[1,"Le droit privé a pour objectif principal :",["La meilleure conciliation possible des intérêts des personnes concernées","La satisfaction de l'intérêt général","L'organisation de l'État","La collecte des impôts"],"Il régit les relations entre personnes privées et laisse plus de liberté (ex. : liberté contractuelle)."],
+[1,"Laquelle de ces branches relève du droit PUBLIC ?",["Le droit fiscal","Le droit commercial","Le droit social","Le droit de la consommation"],"Droit public : constitutionnel, administratif, fiscal. Les trois autres relèvent du droit privé."],
+[1,"Laquelle de ces branches relève du droit PRIVÉ ?",["Le droit des sociétés","Le droit administratif","Le droit constitutionnel","Le droit fiscal"],"Droit privé : civil, commercial, des sociétés, social, consommation, comptable."],
+[1,"Le droit social régit :",["Les rapports individuels et collectifs dans la relation de travail (employeurs/salariés)","Les aides sociales de l'État uniquement","Le fonctionnement des associations","Les relations entre États"],"C'est une branche du droit privé."],
+[1,"Pourquoi le droit pénal est-il à la frontière du public et du privé ?",["Il organise la façon dont l'État punit (public) tout en encadrant les relations entre personnes privées (privé)","Il ne s'applique qu'aux fonctionnaires","Il est créé par les juges","Il relève du droit international"],"L'État punit (public), mais interdire de voler, tuer, tromper autrui encadre les rapports privés."],
+[1,"Le droit de l'environnement est à la frontière public/privé parce que :",["L'action sur l'environnement peut venir aussi bien de personnes privées que publiques","Il n'a pas de sanction","Il relève uniquement de l'UE","Il est purement moral"],"Entreprises, particuliers, État, collectivités peuvent tous agir sur l'environnement."],
+[1,"Les deux grandes classifications du droit présentées sont :",["Droit national / international et droit public / privé","Droit écrit / oral et droit civil / pénal","Droit objectif / moral et droit ancien / moderne","Droit français / européen et droit civil / commercial"],"Le cours présente ces deux classifications."],
+
+// ---------- CHAPITRE 2 ----------
+[2,"Lequel de ces textes NE fait PAS partie du bloc de constitutionnalité ?",["La Convention européenne des droits de l'homme","La Constitution du 4 octobre 1958","La DDHC de 1789","La Charte de l'environnement de 2004"],"Bloc de constitutionnalité : Constitution 1958, DDHC 1789, Préambule 1946, Charte de l'environnement 2004. La CEDH est un traité (bloc international)."],
+[2,"Le Préambule de la Constitution de 1946 :",["Réaffirme la DDHC et proclame des droits sociaux fondamentaux","Instaure la Ve République","Crée la Cour européenne des droits de l'homme","Consacre le développement durable"],"Rédigé après la Seconde Guerre mondiale, il ajoute des principes politiques, économiques et sociaux."],
+[2,"La Charte de l'environnement date de :",["2004","1958","1946","2008"],"Elle consacre le droit de vivre dans un environnement équilibré et fait du développement durable un objectif."],
+[2,"Quel article de la Constitution permet à un traité régulièrement ratifié et publié de produire ses effets dans l'ordre juridique français ?",["L'article 55","L'article 34","L'article 37","L'article 49-3"],"Art. 55 : traités ratifiés et publiés (sous réserve d'application par l'autre partie)."],
+[2,"Pour être applicable, un traité doit notamment :",["Être négocié, signé, ratifié, conforme à la Constitution et appliqué par les autres signataires","Être voté par le Sénat seul","Être approuvé par le Conseil d'État","Être validé par la CJUE"],"Régime juridique des traités vu en cours."],
+[2,"Le Conseil de l'Europe a été fondé par :",["Le traité de Londres de 1949","Le traité de Rome de 1957","Le traité de Maastricht","La CEDH de 1950"],"Il rassemble 46 États (dont les 27 de l'UE)."],
+[2,"La Convention européenne des droits de l'homme a été adoptée le :",["4 novembre 1950","26 août 1789","4 octobre 1958","27 octobre 1946"],"Adoptée par le Conseil de l'Europe ; la Cour EDH est créée en 1959 à Strasbourg."],
+[2,"La Cour européenne des droits de l'homme siège à :",["Strasbourg","Luxembourg","Bruxelles","La Haye"],"Créée en 1959. (La CJUE, elle, siège à Luxembourg.)"],
+[2,"Le droit primaire de l'Union européenne est constitué :",["Des traités fondateurs (TFUE, TUE…)","Des règlements et directives","Des décisions de la CJUE","Des lois de transposition"],"Le droit primaire = traités (traité de Rome devenu TFUE, traité de Maastricht = TUE)."],
+[2,"Un règlement européen :",["Est obligatoire dans tous ses éléments et directement applicable, sans transposition","Doit être transposé en droit interne","Ne lie les États que quant au résultat","N'a qu'une valeur de recommandation"],"Exemple : le RGPD, directement applicable depuis le 25 mai 2018."],
+[2,"Une directive européenne :",["Lie les États quant au résultat et doit être transposée en droit interne dans un délai","Est directement applicable sans transposition","N'est jamais obligatoire","Est une décision de la CJUE"],"Exemple : directive CSRD de 2022, transposée en France par ordonnance du 6 décembre 2023."],
+[2,"Classez le droit dérivé de l'UE par ordre hiérarchique décroissant :",["Règlement > directive > décision > recommandations et avis","Directive > règlement > décision > avis","Décision > règlement > directive > avis","Avis > recommandation > directive > règlement"],"Ordre du cours : règlement, directive, décision, recommandations et avis."],
+[2,"Le RGPD est un exemple de :",["Règlement européen","Directive européenne","Traité international","Loi organique"],"Adopté le 27 avril 2016, applicable dans les 27 États depuis le 25 mai 2018."],
+[2,"Selon l'article 3 du TFUE, lequel de ces domaines N'EST PAS cité comme compétence exclusive de l'UE dans le cours ?",["L'éducation","L'union douanière","La politique monétaire (zone euro)","La politique commerciale commune"],"Compétences exclusives citées : union douanière, règles de concurrence, politique monétaire euro, politique commerciale commune."],
+[2,"Sous la Ve République, la loi est définie comme :",["Le texte voté par le Parlement, dans les matières de l'article 34","L'expression de la volonté du Président","Toute décision du Gouvernement","La norme suprême"],"La Constitution de 1958 a rompu avec la loi « norme suprême » de 1789 et limite son domaine (art. 34)."],
+[2,"Les matières autres que celles de l'article 34 relèvent :",["Du pouvoir réglementaire (article 37)","Du Conseil constitutionnel","Du référendum","Des juges"],"Art. 37 : ces matières ont un caractère réglementaire (règlements autonomes)."],
+[2,"« Toute convention portant sur la gestation pour le compte d'autrui est nulle » : c'est une loi…",["Impérative","Supplétive","Dispositive","Organique"],"On ne peut pas y déroger : elle relève de l'ordre public."],
+[2,"Les lois organiques ont pour objet de :",["Préciser et compléter certaines dispositions de la Constitution","Modifier la Constitution","Ratifier les traités","Être adoptées par référendum"],"Elles sont adoptées selon une procédure particulière. Modifier la Constitution = loi constitutionnelle."],
+[2,"Les lois référendaires (art. 11) sont à l'initiative :",["Du Président de la République, sur proposition du Gouvernement ou des deux assemblées","Du Conseil constitutionnel","De 60 députés","Du Conseil d'État"],"Le cours : initiative du chef de l'État sur proposition du Premier ministre ou des présidents des deux assemblées."],
+[2,"Quelle catégorie représente la majeure partie des lois votées ?",["Les lois ordinaires","Les lois organiques","Les lois constitutionnelles","Les lois référendaires"],"Ce sont les lois qui ne relèvent d'aucune catégorie spéciale."],
+[2,"Une ordonnance est :",["Un texte pris par le Gouvernement dans le domaine de la loi, après une loi d'habilitation","Une décision du Conseil constitutionnel","Un arrêté du maire","Une loi votée par référendum"],"Le Parlement habilite (délai limité, domaine déterminé), puis le Gouvernement adopte l'ordonnance."],
+[2,"Depuis la révision de 2008, une ordonnance acquiert valeur législative :",["Uniquement lorsqu'elle est expressément ratifiée par le Parlement","Dès sa publication","Après avis du Conseil d'État","Automatiquement au bout d'un an"],"Le dépôt du projet de loi de ratification ne suffit plus : il faut une ratification expresse."],
+[2,"Le pouvoir réglementaire appartient principalement :",["Au Premier ministre et au Président de la République","Au Parlement","Au Conseil constitutionnel","Aux juges"],"Les ministres, préfets, maires… en disposent par délégation ou compétences propres."],
+[2,"Un décret d'application est un règlement qui :",["Précise les modalités d'exécution d'une loi","Est pris dans une matière hors du domaine de la loi","Modifie la Constitution","Ratifie un traité"],"Règlement d'application ≠ règlement autonome (art. 37)."],
+[2,"Parmi ces règlements, lequel est au sommet de la hiérarchie ?",["Le décret en Conseil d'État","Le décret simple","L'arrêté ministériel","L'arrêté local"],"Ordre : décret en Conseil d'État > décret en Conseil des ministres > décret simple > arrêté ministériel > arrêté local."],
+[2,"Les arrêtés sont des actes pris notamment par :",["Les ministres, les préfets ou les maires","Le Parlement","Le Conseil constitutionnel","La Cour de cassation"],"Les décrets, eux, sont pris par le Président ou le Premier ministre."],
+[2,"Laquelle N'EST PAS une source indirecte du droit selon le cours ?",["La loi organique","L'usage","La jurisprudence","La doctrine"],"Sources indirectes : usages professionnels, jurisprudence, doctrine."],
+[2,"La doctrine désigne :",["Les écrits et analyses des spécialistes du droit (universitaires, avocats…)","Les décisions des tribunaux","Les pratiques répétées d'une profession","Les avis du Conseil d'État"],"Elle n'est pas une source directe mais influence juges et législateur."],
+[2,"L'article 1194 du Code civil (les contrats obligent aux suites que leur donnent l'équité, l'usage ou la loi) illustre le rôle :",["Des usages","De la doctrine","Des ordonnances","Des directives"],"Les usages aident à interpréter les contrats et déterminer les obligations."],
+[2,"Lorsque l'initiative d'une loi vient du Gouvernement, on parle de :",["Projet de loi","Proposition de loi","Loi d'habilitation","Ordonnance"],"Proposition de loi = initiative d'un parlementaire."],
+[2,"En cas de désaccord persistant entre l'Assemblée et le Sénat, le Gouvernement peut convoquer :",["Une commission mixte paritaire (CMP)","Le Conseil constitutionnel","Le Conseil d'État","Un référendum obligatoire"],"La CMP (députés + sénateurs) cherche un texte de compromis ; après son échec, l'Assemblée peut avoir le dernier mot."],
+[2,"Le Président de la République doit promulguer une loi dans un délai de :",["15 jours","1 mois","3 mois","8 jours"],"Délai suspendu notamment en cas de saisine du Conseil constitutionnel."],
+[2,"En principe, une loi entre en vigueur :",["Le lendemain de sa publication au Journal officiel","Le jour de son vote","Le jour de sa promulgation","Un mois après sa publication"],"Sauf date différente prévue ou mesures d'application nécessaires."],
+[2,"Le contrôle de constitutionnalité a priori intervient :",["Après l'adoption de la loi et avant sa promulgation","Pendant un procès","Après l'entrée en vigueur de la loi","Avant le dépôt du projet de loi"],"Exercé par le Conseil constitutionnel."],
+[2,"Qui ne peut PAS saisir le Conseil constitutionnel dans le cadre du contrôle a priori ?",["Un simple citoyen","60 députés","Le Premier ministre","Le président du Sénat"],"Saisine : PR, PM, président de l'AN, président du Sénat, 60 députés ou 60 sénateurs."],
+[2,"La QPC (question prioritaire de constitutionnalité) est :",["Un contrôle a posteriori d'une loi déjà en vigueur, soulevé lors d'un procès","Un contrôle a priori avant promulgation","Un contrôle de conventionnalité","Une procédure devant la CJUE"],"Une partie soutient qu'une disposition législative porte atteinte aux droits et libertés garantis par la Constitution."],
+[2,"Saisi d'une QPC, le Conseil constitutionnel dispose de :",["3 mois pour se prononcer","15 jours","1 mois","6 mois"],"Si la disposition est contraire, elle est abrogée à compter de la publication de la décision ou à une date ultérieure."],
+[2,"Si le Conseil constitutionnel déclare une disposition contraire à la Constitution lors d'une QPC :",["Elle est abrogée","Elle est simplement écartée dans le litige","Elle reste en vigueur","Elle est renvoyée à la CJUE"],"C'est une différence clé avec le contrôle de conventionnalité, qui n'abroge pas."],
+[2,"Le contrôle de conventionnalité est exercé par :",["Les juridictions ordinaires (judiciaires et administratives)","Le seul Conseil constitutionnel","Le Parlement","Le Président de la République"],"Il vérifie la conformité des lois au droit de l'UE et aux traités."],
+[2,"Quand un juge constate qu'une loi est contraire à un traité :",["Il écarte la loi dans le litige, sans l'abroger","Il abroge la loi","Il renvoie au Conseil constitutionnel","Il applique quand même la loi"],"La loi reste en vigueur mais n'est pas appliquée dans ce litige."],
+[2,"Dans l'arrêt Cass. soc. 24 avril 2001, quelles normes sont en conflit ?",["L'article 6.1 de la CEDH et l'article 29 de la loi du 19 janvier 2000","La Constitution et un décret","Le Code civil et le Code du travail","Une directive et un règlement"],"L'association invoquait la loi de 2000 ; le salarié l'article 6.1 (procès équitable)."],
+[2,"Dans l'arrêt du 24 avril 2001, comment la Cour de cassation tranche-t-elle le conflit ?",["Elle rejette le pourvoi : la CEDH l'emporte et la loi de 2000 est écartée","Elle casse : la loi de 2000 l'emporte","Elle saisit le Conseil constitutionnel","Elle annule la loi de 2000"],"Sauf impérieux motif d'intérêt général, le législateur ne peut intervenir dans un procès en cours (art. 6.1). Application du contrôle de conventionnalité (art. 55)."],
+[2,"Selon l'article 24 de la Constitution, le Parlement comprend :",["L'Assemblée nationale et le Sénat","L'Assemblée nationale et le Gouvernement","Le Sénat et le Conseil constitutionnel","Le Président et le Premier ministre"],"Le pouvoir législatif appartient au Parlement."],
+[2,"Dans la hiérarchie des normes, le principe de légalité signifie que :",["Les règlements doivent respecter la loi","La loi doit respecter les règlements","Les traités sont inférieurs aux lois","Les contrats priment sur la loi"],"Décrets et arrêtés ne peuvent pas contredire la loi."],
+[2,"Quels sont les deux moyens cités pour faire adopter une loi rapidement ?",["L'article 44 alinéa 3 et l'article 49-3","L'article 55 et l'article 11","L'article 34 et l'article 37","La QPC et la CMP"],"Vote bloqué (44 al. 3) et engagement de responsabilité (49-3)."],
+
+// ---------- CHAPITRE 3 ----------
+[3,"Depuis la Révolution, la justice française repose sur :",["Deux ordres : administratif et judiciaire","Un seul ordre judiciaire","Trois ordres : civil, pénal, administratif","Un ordre européen"],"Il faut d'abord déterminer l'ordre compétent selon la nature du litige."],
+[3,"L'ordre administratif juge les litiges mettant en cause :",["L'administration (État, collectivités, établissements publics)","Deux particuliers","Deux commerçants","Un salarié et son employeur privé"],"Ex. : hôpitaux, communes, régions…"],
+[3,"Les trois niveaux de l'ordre administratif sont :",["Tribunal administratif, cour administrative d'appel, Conseil d'État","Tribunal judiciaire, cour d'appel, Cour de cassation","Tribunal administratif, Conseil constitutionnel, Conseil d'État","Tribunal de proximité, CAA, Conseil d'État"],"Le Conseil d'État est la juridiction suprême de l'ordre administratif."],
+[3,"Un particulier conteste un permis de construire délivré par la mairie. Il saisit :",["Le tribunal administratif","Le tribunal judiciaire","Le tribunal de proximité","Le Conseil d'État directement"],"Le juge administratif peut annuler une décision administrative illégale."],
+[3,"Le juge administratif peut « réformer » une décision, c'est-à-dire :",["La modifier pour la rendre conforme au droit (ex. : résultats électoraux)","L'annuler totalement","La transmettre au Parlement","La rendre secrète"],"Ex. : modifier les résultats d'un scrutin et déclarer élu un autre candidat."],
+[3,"La cour administrative d'appel :",["Réexamine l'affaire en fait et en droit","Ne juge que le droit","Donne des avis au Gouvernement","Juge les crimes"],"Elle peut confirmer, modifier ou annuler le jugement du tribunal administratif."],
+[3,"Outre sa fonction de juge de cassation, le Conseil d'État exerce :",["Une fonction consultative (avis sur les projets de loi)","Une fonction législative","Une fonction de juge pénal","Une fonction de médiateur"],"Il peut aussi être consulté par le Parlement sur des propositions de loi."],
+[3,"Le tribunal judiciaire est issu de la fusion :",["Du tribunal de grande instance et du tribunal d'instance","Du tribunal de commerce et des prud'hommes","Du tribunal de police et du tribunal correctionnel","Du TGI et de la cour d'appel"],"C'est la juridiction civile de droit commun."],
+[3,"Au tribunal judiciaire, les affaires sont généralement jugées :",["En formation collégiale de trois magistrats professionnels","Par un juge unique toujours","Par des juges élus","Par un jury populaire"],"Selon l'affaire, il peut aussi statuer à juge unique."],
+[3,"Le tribunal de proximité est compétent lorsque le montant de la demande n'excède pas :",["10 000 €","5 000 €","1 500 €","20 000 €"],"Pour les litiges civils qui ne relèvent pas d'une autre juridiction."],
+[3,"Un litige de bornage entre deux voisins relève :",["Du tribunal de proximité","Du tribunal de commerce","Du tribunal administratif","Du tribunal correctionnel"],"Compétences particulières : bornage, plantations, élagage, servitudes."],
+[3,"Le juge des contentieux de la protection (JCP) est notamment compétent pour :",["Tutelle et curatelle, baux d'habitation, crédit à la consommation, surendettement","Les divorces","Les litiges commerciaux","Les contraventions"],"Il siège notamment au tribunal de proximité."],
+[3,"Lequel de ces litiges relève de la compétence EXCLUSIVE du tribunal judiciaire ?",["Un divorce","Un licenciement","Une facture impayée entre deux sociétés","Une contravention"],"Exclusive : famille (divorce, filiation), successions, propriété intellectuelle, certains baux commerciaux…"],
+[3,"Une contrefaçon de marque relève :",["Du tribunal judiciaire (compétence exclusive)","Du tribunal de commerce","Du tribunal de proximité","Du conseil de prud'hommes"],"Les litiges de propriété intellectuelle relèvent exclusivement du tribunal judiciaire."],
+[3,"Les juges du tribunal de commerce sont :",["Des juges consulaires non professionnels, élus par leurs pairs et bénévoles","Des magistrats professionnels de l'ENM","Des citoyens tirés au sort","Des avocats rémunérés"],"Issus du monde des affaires (commerçants, dirigeants)."],
+[3,"Un particulier (non-commerçant) veut agir contre un commerçant pour un acte mixte. Il peut saisir :",["Au choix, la juridiction civile ou le tribunal de commerce","Uniquement le tribunal de commerce","Uniquement le tribunal judiciaire","Le conseil de prud'hommes"],"Le non-commerçant demandeur dispose d'une option de juridiction."],
+[3,"Un commerçant agit contre un non-commerçant (acte mixte). Il doit saisir :",["La juridiction civile","Le tribunal de commerce","Au choix l'une ou l'autre","Le tribunal administratif"],"Le commerçant demandeur n'a pas d'option."],
+[3,"Le conseil de prud'hommes est une juridiction :",["Paritaire, composée à parts égales de représentants des salariés et des employeurs","Composée de magistrats professionnels","Composée de jurés tirés au sort","Administrative"],"Il règle les litiges individuels nés du contrat de travail."],
+[3,"Un salarié conteste son licenciement. Il saisit :",["Le conseil de prud'hommes","Le tribunal de commerce","Le tribunal administratif","Le tribunal de police"],"Formation, exécution ou rupture du contrat de travail → prud'hommes."],
+[3,"Les infractions sont classées selon leur gravité en :",["Contraventions, délits, crimes","Fautes, délits, peines","Amendes, prisons, réclusions","Civiles, pénales, administratives"],"Respectivement jugées par le tribunal de police, le tribunal correctionnel, la cour criminelle départementale / cour d'assises."],
+[3,"Le tribunal de police juge :",["Les contraventions (réparties en cinq classes)","Les délits","Les crimes","Les litiges entre voisins"],"Ex. : contestation d'une amende pour excès de vitesse."],
+[3,"Un vol à l'étalage commis par un majeur est jugé par :",["Le tribunal correctionnel","Le tribunal de police","La cour d'assises","Le tribunal de proximité"],"Le vol, l'escroquerie, l'abus de confiance sont des délits."],
+[3,"Le tribunal correctionnel peut prononcer des peines d'emprisonnement pouvant aller jusqu'à :",["10 ans pour certains délits, voire davantage dans certains cas","2 ans","15 ans","La perpétuité"],"Aussi : amendes, peines alternatives (TIG), peines complémentaires."],
+[3,"La cour criminelle départementale juge les crimes punis de :",["15 ou 20 ans de réclusion, hors récidive","10 ans maximum","Perpétuité uniquement","Moins de 5 ans"],"Commis par des majeurs."],
+[3,"La cour criminelle départementale est composée :",["Uniquement de magistrats professionnels (un président et quatre assesseurs)","D'un président, deux assesseurs et six jurés","De juges consulaires","De jurés tirés au sort uniquement"],"Pas de jurés, contrairement à la cour d'assises."],
+[3,"En première instance, la cour d'assises comprend :",["Un président, deux assesseurs magistrats et un jury de six citoyens","Cinq magistrats professionnels","Un juge unique","Trois magistrats et douze jurés"],"Magistrats professionnels + citoyens tirés au sort."],
+[3,"L'appel d'une décision de la cour criminelle départementale est porté devant :",["La cour d'assises","La cour d'appel","La Cour de cassation","Une autre cour criminelle"],"Et l'appel d'une cour d'assises va devant une autre cour d'assises."],
+[3,"En matière civile, le tribunal territorialement compétent est en principe celui :",["Du lieu où demeure le défendeur","Du lieu où demeure le demandeur","Choisi librement par le demandeur","De Paris"],"Ex. : demandeur à Bordeaux, défendeur à Bayonne → Bayonne."],
+[3,"Si le défendeur est une société, le tribunal compétent est en principe celui :",["De son siège social","Du domicile de son dirigeant","Du demandeur","De n'importe quel établissement"],"Pour une personne morale, on regarde le siège social."],
+[3,"Des travaux sont réalisés à Saint-Étienne par une entreprise lyonnaise. En matière contractuelle, le client peut saisir :",["Le tribunal de Saint-Étienne (lieu d'exécution de la prestation)","Uniquement le tribunal de Lyon","Uniquement le tribunal de Paris","Le Conseil d'État"],"Option : lieu d'exécution effective ou prévue de la prestation (ou de livraison pour une vente)."],
+[3,"En matière immobilière, le tribunal compétent est en principe celui :",["Du lieu où est situé l'immeuble","Du domicile du défendeur","Du domicile du demandeur","Du notaire"],"Règle spéciale de compétence territoriale."],
+[3,"En matière de responsabilité civile, le demandeur peut saisir le tribunal :",["Du lieu du fait dommageable ou de celui où le dommage a été subi","Uniquement du domicile du défendeur","De son propre domicile uniquement","De la capitale régionale"],"C'est une option de compétence territoriale."],
+[3,"Une clause attributive de compétence est valable si :",["Elle ne porte que sur la compétence territoriale, est très apparente et est conclue entre commerçants","Elle porte sur la compétence matérielle","Elle est conclue avec un consommateur","Elle est orale"],"Elle désigne à l'avance le tribunal géographiquement compétent."],
+[3,"Une décision rendue en première instance s'appelle :",["Un jugement","Un arrêt","Une sentence","Un avis"],"Les juridictions d'appel et de cassation rendent des arrêts. Les arbitres rendent des sentences."],
+[3,"Une décision rendue « en premier et dernier ressort » :",["Ne peut pas faire l'objet d'un appel, mais un pourvoi en cassation est possible","Peut faire l'objet d'un appel","Ne peut faire l'objet d'aucun recours","Doit être soumise à la CJUE"],"Le pourvoi permet de contester la correcte application du droit."],
+[3,"Lorsqu'elle infirme un jugement, la cour d'appel :",["Le modifie ou l'annule, en tout ou partie","Le confirme","Le renvoie à la Cour de cassation","Le transforme en sentence"],"Confirmer = maintenir ; infirmer = modifier ou annuler."],
+[3,"La Cour de cassation :",["Est juge du droit et ne rejuge pas, en principe, les faits","Constitue un troisième degré de juridiction","Rejuge les faits et le droit","Juge les contraventions"],"Elle vérifie la correcte interprétation et application du droit."],
+[3,"Si la Cour de cassation estime que la décision attaquée a bien appliqué le droit, elle :",["Rejette le pourvoi","Casse la décision","Casse sans renvoi","Renvoie devant une autre cour d'appel"],"La décision devient alors définitive (sauf recours extraordinaires)."],
+[3,"Après une cassation avec renvoi, l'affaire :",["Est rejugée par une autre juridiction","Est définitivement terminée","Est rejugée par la Cour de cassation elle-même","Est transmise à la Cour EDH"],"La cassation sans renvoi permet, elle, de mettre fin au litige."],
+[3,"La Cour EDH est une juridiction :",["Du Conseil de l'Europe, qui ne constitue pas une juridiction d'appel des tribunaux français","De l'Union européenne","Française de dernier ressort","Qui peut annuler les jugements français"],"Elle vérifie le respect de la CEDH par les États."],
+[3,"Avant de saisir la Cour EDH, il faut en principe :",["Avoir épuisé les voies de recours internes","Avoir saisi la CJUE","Avoir l'accord de l'État","Être un État membre"],"La France a ratifié la Convention en 1974."],
+[3,"La réforme de la garde à vue (loi du 14 avril 2011) a fait suite :",["À des condamnations de la France par la Cour EDH et à une décision du Conseil constitutionnel du 30 juillet 2010","À une directive européenne","À un référendum","À une QPC devant la CJUE"],"Droit de se taire et assistance de l'avocat (art. 6 CEDH)."],
+[3,"Le recours en manquement devant la CJUE permet :",["De faire constater qu'un État membre n'a pas respecté le droit de l'UE (ex. : directive non transposée)","D'annuler un acte d'une institution européenne","De faire constater qu'une institution s'est abstenue d'agir","D'obtenir réparation d'un préjudice"],"Respectivement : annulation, carence, action en responsabilité."],
+[3,"Le recours en carence permet de :",["Faire constater qu'une institution de l'UE s'est illégalement abstenue d'agir","Annuler un règlement","Condamner un État","Poser une question d'interprétation"],"À distinguer du recours en annulation et du recours en manquement."],
+[3,"La question préjudicielle est :",["Une question posée par une juridiction nationale à la CJUE sur l'interprétation ou la validité du droit de l'UE","Une QPC posée au Conseil constitutionnel","Un recours d'un particulier contre l'UE","Un appel devant la Cour EDH"],"La juridiction nationale applique ensuite la réponse de la CJUE au litige."],
+[3,"Une entreprise sanctionnée par la Commission européenne pour violation du droit de la concurrence peut contester la décision devant :",["Le Tribunal de l'Union européenne","La Cour EDH","Le Conseil d'État","Le tribunal de commerce"],"Un recours sur les questions de droit peut ensuite aller devant la Cour de justice."],
+[3,"Le report des congés payés non pris pour maladie (loi du 22 avril 2024) illustre :",["L'influence de la jurisprudence de la CJUE sur le droit français","Une QPC","L'influence de la Cour EDH","Une ordonnance"],"La France a mis son droit en conformité avec l'interprétation de la CJUE."],
+[3,"Les magistrats sont principalement recrutés et formés par :",["L'École nationale de la magistrature (ENM)","Les barreaux","Les universités","Le Conseil d'État"],"Ils appartiennent au corps judiciaire."],
+[3,"Les magistrats du siège :",["Rendent les décisions et sont inamovibles","Représentent la société et requièrent","Sont placés sous l'autorité du garde des Sceaux","Prennent la parole debout"],"Inamovibles : ils ne peuvent, en principe, être déplacés contre leur gré."],
+[3,"Les magistrats du parquet (ministère public) :",["Exercent l'action publique et requièrent l'application de la loi, sans juger","Rendent les jugements","Sont élus par leurs pairs","Sont inamovibles"],"Ils sont hiérarchisés, sous l'autorité du garde des Sceaux, qui ne peut pas leur donner d'instructions individuelles."],
+[3,"Le parquet auprès de la cour d'appel est dirigé par :",["Le procureur général","Le procureur de la République","Le premier président","Le garde des Sceaux directement"],"Auprès du tribunal judiciaire : le procureur de la République."],
+[3,"Lequel de ces juges est un magistrat du siège ?",["Le juge aux affaires familiales","Le procureur de la République","Le procureur général","L'avocat général"],"Autres exemples : juge des enfants, juge d'instruction, conseiller à la Cour de cassation."],
+[3,"Arrêt Ass. plén. 7 juillet 2006 : selon la Cour, le demandeur doit :",["Présenter dès la première instance l'ensemble des moyens qu'il estime de nature à fonder sa demande","Changer de fondement juridique à chaque procès","Saisir directement la Cour de cassation","Recourir d'abord à une médiation"],"Principe de concentration des moyens : il ne peut pas relancer le même litige sur un autre fondement."],
+[3,"Dans l'arrêt du 7 juillet 2006, la seconde demande (enrichissement sans cause) a été déclarée :",["Irrecevable, car elle se heurtait à l'autorité de la chose jugée","Recevable, car le fondement était différent","Transmise au Conseil constitutionnel","Fondée"],"Même chose demandée, mêmes parties, même contestation : rejet du pourvoi."],
+[3,"Selon l'ex-article 1351 (aujourd'hui 1355) du Code civil, l'autorité de la chose jugée suppose :",["Même chose demandée, même cause, mêmes parties agissant en la même qualité","Même juge, même tribunal, même année","Même avocat et même montant","Seulement les mêmes parties"],"Triple identité : objet, cause, parties."],
+
+// ---------- CHAPITRE 4 ----------
+[4,"Celui qui prend l'initiative de saisir la justice est :",["Le demandeur","Le défendeur","Le ministère public","L'intervenant"],"Le défendeur est celui contre qui la demande est formée."],
+[4,"Devant les juridictions judiciaires, l'action est en principe introduite par :",["Une assignation","Une requête au Parlement","Un courrier simple","Un constat d'accord"],"L'assignation informe le défendeur des griefs et l'invite à comparaître."],
+[4,"L'assignation est délivrée par l'intermédiaire :",["D'un commissaire de justice","D'un notaire","Du greffier de la Cour de cassation","D'un médiateur"],"Elle est généralement rédigée par un avocat."],
+[4,"L'action en justice se définit comme :",["Le droit d'être entendu par le juge sur ses prétentions afin qu'il les dise bien ou mal fondées","L'obligation de saisir un juge","Le droit de gagner son procès","Le droit de se faire justice soi-même"],"Pour l'adversaire, c'est le droit de discuter le bien-fondé de ces prétentions."],
+[4,"Quelles sont les trois conditions liées à la personne du demandeur pour que l'action soit recevable ?",["L'intérêt, la qualité et la capacité à agir","La nationalité, l'âge et le domicile","La preuve, l'avocat et l'assignation","La bonne foi, l'urgence et le préjudice"],"S'y ajoute le respect des délais (prescription, forclusion)."],
+[4,"Un mineur non émancipé qui veut agir en justice doit :",["Être représenté par son représentant légal (parents ou tuteur)","Agir seul","Être assisté d'un curateur","Attendre ses 21 ans"],"Pour agir seul, il faut en principe être majeur et capable."],
+[4,"Un majeur sous tutelle :",["Doit être représenté par son tuteur","Agit seul","Doit être assisté par un curateur","Ne peut jamais agir en justice"],"Représentation par le tuteur."],
+[4,"Un majeur sous curatelle :",["Conserve en principe la capacité d'agir, mais peut devoir être assisté par son curateur","Doit être représenté par un tuteur","Ne peut pas agir","Est assimilé à un mineur"],"Assistance (≠ représentation) pour certains actes ou procédures."],
+[4,"Une assignation délivrée à une personne protégée sans respecter les règles de représentation ou d'assistance :",["Peut être frappée de nullité (Cass., 23 février 2011)","Reste parfaitement valable","Est transmise au juge des tutelles","Est transformée en médiation"],"Sanction : nullité de l'acte de procédure."],
+[4,"Un groupement sans personnalité morale peut-il agir en justice en son nom propre ?",["Non, en principe","Oui, toujours","Oui, s'il a plus de 10 membres","Oui, avec un avocat"],"Seules les personnes morales régulièrement constituées ont la personnalité juridique."],
+[4,"Une association dotée de la personnalité morale peut agir en justice :",["Dans le cadre de son objet social défini par ses statuts","Pour n'importe quel motif","Uniquement contre l'État","Uniquement si elle est reconnue d'utilité publique"],"Elle est représentée par son représentant légal (souvent le président)."],
+[4,"Selon Cass. 19 novembre 2002, le président d'une association dont les statuts ne lui donnent que des pouvoirs de fonctionnement :",["Doit recevoir un mandat spécial pour agir en justice au nom de l'association","Peut agir librement","Ne peut jamais agir","Doit être remplacé par un avocat"],"Sinon : défaut de pouvoir → nullité de l'acte."],
+[4,"Qui représente en justice une SAS ?",["Le président","Le gérant","Le président du directoire","L'assemblée générale"],"SARL/SNC et société civile : gérant ; SA à directoire : président du directoire ; SA classique : DG ou PDG."],
+[4,"Qui représente en justice une SARL ?",["Le gérant","Le président","Le directeur général","Le commissaire aux comptes"],"Même chose pour une SNC."],
+[4,"Qui représente en justice une SA à directoire et conseil de surveillance ?",["Le président du directoire","Le président du conseil de surveillance","Le gérant","Tous les actionnaires"],"À retenir avec SAS = président, SARL = gérant."],
+[4,"Le défaut de capacité à agir ou de pouvoir du représentant est sanctionné par :",["La nullité de l'acte de procédure","Une amende pénale","La prescription","Un renvoi en médiation"],"Dans les conditions du Code de procédure civile."],
+[4,"Selon l'article 31 du CPC, l'action est ouverte à tous ceux qui ont :",["Un intérêt légitime au succès ou au rejet d'une prétention","Un avocat","La nationalité française","Un préjudice supérieur à 1 500 €"],"Sauf lorsque la loi réserve l'action à certaines personnes (qualité)."],
+[4,"L'intérêt à agir doit être :",["Légitime, direct et personnel","Collectif et général","Moral uniquement","Supérieur à 10 000 €"],"On ne peut pas, en principe, agir à la place d'autrui ou uniquement dans l'intérêt général."],
+[4,"Jusqu'en 1970, le concubin d'une victime décédée ne pouvait pas agir contre l'auteur de l'accident car :",["Le concubinage n'était pas une situation juridiquement protégée (intérêt non légitime)","Il n'avait pas la capacité","L'action était prescrite","Il n'avait pas d'avocat"],"Seul le conjoint marié pouvait agir à l'époque."],
+[4,"M. Clément agit contre son voisin qui joue du saxophone la nuit. Son intérêt à agir est :",["Direct et personnel : les nuisances troublent son propre sommeil","Inexistant","Collectif","Uniquement moral"],"Il invoque un trouble anormal du voisinage."],
+[4,"La qualité pour agir est :",["Le titre juridique qui confère à une personne le droit d'agir dans une situation déterminée","Le niveau d'études du demandeur","La compétence du tribunal","La qualité des preuves"],"La loi restreint parfois le cercle des personnes pouvant agir."],
+[4,"L'action en divorce est réservée aux époux. C'est une illustration de :",["La qualité pour agir","La capacité","La prescription","La forclusion"],"Une personne peut avoir un intérêt sans avoir la qualité."],
+[4,"L'action en recherche de paternité peut être exercée par :",["L'enfant, ou son représentant légal s'il est mineur","N'importe quel membre de la famille","Le procureur uniquement","Le père présumé"],"Exemple de qualité pour agir."],
+[4,"Le délai de prescription de droit commun des actions personnelles ou mobilières est de :",["5 ans","2 ans","10 ans","30 ans"],"Il court du jour où le titulaire a connu ou aurait dû connaître les faits."],
+[4,"Les actions réelles immobilières (ex. : revendication d'un immeuble) se prescrivent par :",["30 ans","5 ans","10 ans","20 ans"],"À distinguer du délai de droit commun de 5 ans."],
+[4,"Le point de départ du délai de prescription de droit commun est :",["Le jour où le titulaire a connu ou aurait dû connaître les faits lui permettant d'agir","Le jour du contrat","Le jour de la décision","Le 1er janvier suivant"],"Règle du cours."],
+[4,"La forclusion correspond à :",["L'expiration d'un délai fixé par la loi pour exercer une action ou accomplir un acte","L'abandon du procès par le demandeur","Le refus du juge de statuer","La fusion de deux procès"],"Exemple : le délai pour faire appel."],
+[4,"Le délai pour faire appel d'un jugement est en principe de :",["1 mois","15 jours","2 mois","5 ans"],"Le non-respect entraîne l'irrecevabilité du recours."],
+[4,"Le délai pour former un pourvoi en cassation est en principe de :",["2 mois","1 mois","15 jours","6 mois"],"Appel : 1 mois ; pourvoi : 2 mois."],
+[4,"La représentation par avocat est en principe obligatoire devant :",["Le tribunal judiciaire","Le tribunal de proximité pour 3 000 €","Le conciliateur de justice","Le médiateur de la consommation"],"Sauf exceptions, et toujours pour certaines matières exclusives."],
+[4,"Devant le tribunal de commerce, l'avocat est obligatoire lorsque la demande :",["Dépasse 10 000 €","Dépasse 1 500 €","Dépasse 5 000 €","Dans tous les cas"],"Sous réserve des exceptions prévues par les textes."],
+[4,"Pour une action en contrefaçon de droits d'auteur, l'avocat est :",["Obligatoire, quel que soit le montant","Facultatif sous 10 000 €","Interdit","Facultatif"],"Matière relevant de la compétence exclusive du tribunal judiciaire."],
+[4,"Pour une demande de 4 000 € dans une procédure où les parties peuvent se défendre elles-mêmes, l'avocat est :",["Non obligatoire","Obligatoire","Interdit","Obligatoire seulement en appel"],"Pas obligatoire lorsque la demande est ≤ 10 000 €, dans ces procédures."],
+
+// ---------- CHAPITRE 5 ----------
+[5,"Lequel N'EST PAS un mode AMIABLE de règlement des différends ?",["L'arbitrage","La médiation","La conciliation","La transaction"],"L'arbitrage est un mode juridictionnel privé : l'arbitre tranche le litige."],
+[5,"Par rapport à la justice étatique, les MARD sont présentés comme :",["Un complément","Un concurrent destiné à la remplacer","Une étape obligatoire pour tous les litiges","Une procédure pénale"],"Ils offrent une résolution plus souple et adaptée."],
+[5,"Le conciliateur et le médiateur :",["N'ont pas pour mission de trancher le litige ni d'imposer une décision","Rendent une sentence obligatoire","Sont des juges professionnels","Peuvent condamner une partie à une amende"],"Les parties restent libres d'accepter ou refuser la solution."],
+[5,"Les échanges intervenus pendant une conciliation ou une médiation sont :",["Confidentiels, et ne peuvent en principe pas être utilisés devant le juge","Publics","Systématiquement transmis au juge","Publiés au Journal officiel"],"Obligation de confidentialité du tiers, sauf exceptions légales."],
+[5,"Le conciliateur de justice est :",["Un auxiliaire de justice bénévole et assermenté, nommé par le premier président de la cour d'appel","Un magistrat professionnel","Un avocat rémunéré","Un fonctionnaire du ministère"],"Il doit justifier d'une formation ou expérience juridique."],
+[5,"Le recours au conciliateur de justice est :",["Gratuit, sans avocat obligatoire","Payant","Réservé aux entreprises","Réservé aux litiges de plus de 10 000 €"],"La médiation, elle, est généralement rémunérée."],
+[5,"Quelle différence entre conciliateur et médiateur ?",["Le conciliateur peut proposer une solution ; le médiateur aide surtout les parties à construire elles-mêmes la leur","Le médiateur tranche le litige","Le conciliateur est toujours payant","Le médiateur est nommé par le Président"],"Le médiateur n'a pas, en principe, de pouvoir d'instruction."],
+[5,"Avec l'accord des parties, le conciliateur peut :",["Se rendre sur les lieux et entendre toute personne utile","Condamner une partie","Rendre une sentence","Saisir la Cour de cassation"],"Il dispose de certaines possibilités d'investigation."],
+[5,"Le médiateur peut être :",["Une personne physique ou une personne morale (association, organisme)","Uniquement un magistrat","Uniquement un avocat","Uniquement un notaire"],"Il doit être impartial, compétent et diligent."],
+[5,"La conciliation est exclue pour :",["Les questions relatives à l'état des personnes","Les conflits de voisinage","Les litiges de consommation","Les conflits bailleur/locataire"],"Elle n'est possible que pour les droits dont les parties ont la libre disposition."],
+[5,"Depuis le 1er septembre 2025, une partie qui ne se rend pas sans motif légitime à la réunion d'information ordonnée par le juge risque :",["Une amende civile jusqu'à 10 000 €","Une peine de prison","La perte automatique du procès","Rien"],"Article 1533-3 du Code de procédure civile."],
+[5,"Une tentative préalable de règlement amiable est obligatoire notamment pour :",["Les demandes de paiement ≤ 5 000 € et certains conflits de voisinage (bornage, plantations…)","Tous les divorces","Les contraventions","Les litiges > 10 000 €"],"À défaut, la demande peut être irrecevable."],
+[5,"Lorsqu'elle est obligatoire, l'absence de tentative préalable de règlement amiable entraîne :",["L'irrecevabilité de la demande en justice","Une amende pénale","La nullité du contrat","La prescription de l'action"],"Le juge ne peut pas examiner la demande."],
+[5,"Si le conciliateur saisi ne convoque pas les parties dans un délai de 3 mois :",["Le justiciable peut saisir directement le juge","La demande est prescrite","Il faut saisir un deuxième conciliateur","Le litige est clos"],"Dans les conditions prévues par la loi."],
+[5,"Devant le conseil de prud'hommes, le litige passe d'abord devant :",["Le bureau de conciliation et d'orientation (BCO)","Le bureau de jugement","Un médiateur privé","La cour d'appel"],"En cas d'échec, renvoi devant le bureau de jugement."],
+[5,"En cas d'accord en conciliation, le conciliateur établit :",["Un constat d'accord, que le juge peut homologuer pour lui donner force exécutoire","Un jugement","Une sentence arbitrale","Un acte authentique obligatoirement"],"L'accord homologué peut faire l'objet d'une exécution forcée."],
+[5,"Si l'une des parties ne se présente pas à la conciliation, le conciliateur établit :",["Un constat de carence","Un constat d'accord","Une sentence","Une assignation"],"En cas de désaccord : constat d'échec."],
+[5,"À quoi sert le constat d'échec ou de carence ?",["À prouver qu'une tentative amiable a eu lieu, pour pouvoir saisir le juge quand elle est obligatoire","À condamner la partie absente","À mettre fin définitivement au litige","À obtenir des dommages et intérêts"],"Il atteste la démarche préalable."],
+[5,"Selon le cours, en 2023, la conciliation a abouti à un accord dans environ :",["Un dossier sur deux","Un dossier sur dix","9 dossiers sur 10","Un dossier sur quatre"],"Mode amiable régulièrement utilisé."],
+[5,"La médiation de la consommation :",["Est gratuite pour le consommateur ; le professionnel doit communiquer les coordonnées de son médiateur","Est payante pour le consommateur","Est réservée aux litiges entre professionnels","Remplace le tribunal"],"Coordonnées sur le site, les CGV ou les bons de commande."],
+[5,"Pour un litige avec une administration, on peut recourir gratuitement :",["Au Défenseur des droits","Au tribunal de commerce","Au médiateur de la consommation","À l'arbitrage"],"Autorité administrative indépendante pouvant formuler des recommandations."],
+[5,"L'accord issu d'une médiation a une valeur :",["Contractuelle : il s'impose aux parties","De jugement définitif","Purement morale","De loi"],"Il peut être homologué pour obtenir force exécutoire."],
+[5,"Une clause de médiation ou conciliation insérée dans un contrat est valable si :",["Elle est claire et précise (désignation du tiers, mission, caractère obligatoire) et acceptée par les parties","Elle est rédigée en termes généraux","Elle figure uniquement dans des CGV non lues","Elle est orale"],"À défaut, elle peut être inopérante."],
+[5,"Une partie saisit directement le juge malgré une clause de conciliation préalable valable. Sa demande est :",["Irrecevable, temporairement (jusqu'à la mise en œuvre de la tentative)","Recevable","Définitivement irrecevable","Transférée à un arbitre"],"L'irrecevabilité cesse dès que la tentative est engagée, même sans accord."],
+[5,"Une clause imposant à un consommateur une médiation obligatoire avant toute action peut être :",["Abusive, donc inopposable au consommateur","Toujours valable","Obligatoire au-delà de 5 000 €","Transformée en clause compromissoire"],"Le consommateur conserve en principe la possibilité de saisir le juge."],
+[5,"La transaction est :",["Un contrat par lequel les parties terminent ou préviennent une contestation par des concessions réciproques","Une décision de justice","Une sentence arbitrale","Un acte unilatéral"],"Elle peut être autonome ou résulter d'une médiation/conciliation."],
+[5,"Un accord où une seule partie fait des concessions réelles est-il une transaction ?",["Non : les concessions doivent être réelles et réciproques","Oui, toujours","Oui si c'est écrit","Oui si un juge l'homologue"],"Une concession purement symbolique ne suffit pas non plus."],
+[5,"La transaction ne peut PAS porter sur :",["L'état des personnes, le mariage ou le divorce (droits d'ordre public)","Un litige commercial","Un litige de voisinage","Une créance"],"Seulement des droits dont les parties ont la libre disposition."],
+[5,"Pour obtenir une exécution forcée (saisies) d'une transaction, il faut :",["La faire homologuer par le juge","La publier au Journal officiel","La faire signer par un arbitre","Rien, elle est exécutoire d'office"],"L'homologation confère force exécutoire."],
+[5,"Une fois conclue, la transaction :",["Met fin au litige et empêche une nouvelle action sur le même objet entre les mêmes parties","Peut être ignorée","Doit être confirmée par la Cour de cassation","N'a qu'une valeur indicative"],"Effet obligatoire comme tout contrat."],
+[5,"La décision rendue par un arbitre s'appelle :",["Une sentence arbitrale","Un arrêt","Un jugement","Un constat d'accord"],"Elle s'impose aux parties et a l'autorité de la chose jugée."],
+[5,"Pour faire exécuter de force une sentence arbitrale, il faut en principe obtenir :",["L'exequatur","Une homologation par le médiateur","Un pourvoi en cassation","Une QPC"],"La sentence n'a pas, par elle-même, force exécutoire."],
+[5,"Une sentence arbitrale est-elle susceptible d'appel ?",["En principe non, sauf si la convention d'arbitrage le prévoit ; un recours en annulation reste possible","Oui, toujours","Uniquement devant la Cour EDH","Oui, devant le tribunal de commerce"],"Absence d'appel = une des limites de l'arbitrage."],
+[5,"La convention par laquelle les parties prévoient l'arbitrage AVANT tout litige s'appelle :",["La clause compromissoire","Le compromis d'arbitrage","La transaction","La clause attributive de compétence"],"Après la naissance du litige : compromis d'arbitrage."],
+[5,"Le compromis d'arbitrage est conclu :",["Après la naissance du litige","Avant tout litige, dans le contrat","Par le juge","Par l'arbitre seul"],"Il doit désigner les arbitres et définir précisément l'objet du litige."],
+[5,"La convention d'arbitrage doit être :",["Écrite, à peine de nullité","Orale","Notariée","Publiée"],"Clause compromissoire comme compromis."],
+[5,"Une clause compromissoire est interdite :",["Dans un contrat de travail et à l'égard d'un consommateur","Entre deux sociétés","Dans un contrat international","Dans un contrat de vente entre commerçants"],"Elle ne peut pas être imposée à un non-professionnel."],
+[5,"Le tribunal arbitral est composé :",["D'un ou plusieurs arbitres, en principe en nombre impair, statuant à la majorité","Toujours de trois magistrats","D'un jury populaire","De deux arbitres"],"Indépendance, impartialité, compétence, diligence."],
+[5,"Lorsque les arbitres ont une mission d'amiable composition, ils :",["Peuvent statuer en équité","Doivent appliquer strictement le droit","Ne peuvent pas statuer","Deviennent médiateurs"],"Sinon le tribunal arbitral statue en droit."],
+[5,"Un juge étatique saisi d'un litige couvert par une convention d'arbitrage doit en principe :",["Se déclarer incompétent (sauf convention manifestement nulle ou inapplicable et tribunal arbitral non saisi)","Juger l'affaire","Renvoyer à la Cour de cassation","Annuler la convention"],"Le litige doit aller devant les arbitres."],
+[5,"Laquelle est une LIMITE de l'arbitrage ?",["Son coût élevé","Sa rapidité","La spécialisation des arbitres","Sa discrétion"],"Autres limites : absence d'appel en principe, nécessité de garantir l'indépendance des arbitres."],
+
+// ---------- CHAPITRE 6 ----------
+[6,"Les trois questions qui structurent le raisonnement sur la preuve sont :",["Qui doit prouver ? Que doit-on prouver ? Comment prouver ?","Quand ? Où ? Combien ?","Qui juge ? Où ? Avec quel avocat ?","Pourquoi ? Pour qui ? Contre qui ?"],"Charge, objet et modes de preuve."],
+[6,"Selon l'article 1353 du Code civil :",["Celui qui réclame l'exécution d'une obligation doit la prouver ; celui qui se prétend libéré doit justifier le paiement","Le défendeur doit toujours tout prouver","Le juge recherche lui-même les preuves","La preuve incombe toujours à l'État"],"Ordre chronologique des preuves."],
+[6,"Un bailleur réclame des loyers impayés ; le locataire dit avoir payé. Qui prouve quoi ?",["Le bailleur prouve le bail, puis le locataire prouve le paiement","Le locataire prouve tout","Le bailleur prouve le non-paiement","Le juge vérifie lui-même"],"Le défendeur qui avance un fait devient à son tour demandeur à la preuve."],
+[6,"M. A réclame des dommages et intérêts à Mme B qui l'aurait renversé. M. A doit prouver :",["L'accident, que B en est l'auteur, le dommage et le lien de causalité","Seulement son dommage","Seulement qu'il était sur la route","Rien, B doit prouver son innocence"],"La charge de la preuve incombe au demandeur."],
+[6,"Une présomption légale a pour effet :",["De déplacer la charge de la preuve sur la partie adverse","De supprimer tout procès","D'obliger le juge à statuer en équité","D'annuler l'acte"],"Conséquence que la loi tire d'un fait connu pour en déduire un fait inconnu."],
+[6,"« L'enfant conçu ou né pendant le mariage a pour père le mari » : c'est aujourd'hui une présomption…",["Simple","Irréfragable","Mixte","Judiciaire"],"Elle était irréfragable jusqu'en 1972 ; depuis, on peut prouver que le mari n'est pas le père biologique."],
+[6,"« La bonne foi est toujours présumée et c'est à celui qui allègue la mauvaise foi de la prouver » : présomption…",["Simple","Mixte","Irréfragable","Judiciaire"],"Elle peut être renversée par la preuve contraire, par tout moyen."],
+[6,"« Tout mur servant de séparation… est présumé mitoyen, sauf titre ou marque du contraire » : présomption…",["Mixte","Simple","Irréfragable","Judiciaire"],"Ne peut être renversée que par certains moyens prévus par la loi (titre ou marque)."],
+[6,"« L'enregistrement au bureau des hypothèques d'une vente immobilière entraîne une présomption de connaissance indiscutable pour les tiers » : présomption…",["Irréfragable","Simple","Mixte","Judiciaire"],"« Indiscutable » : aucune preuve contraire possible (sauf aveu/serment)."],
+[6,"Un accident survenu sur le lieu et pendant le temps de travail est présumé être un accident du travail. Qui doit prouver le contraire ?",["L'employeur","Le salarié","La Sécurité sociale","Le médecin"],"La présomption bénéficie au salarié et déplace la charge de la preuve."],
+[6,"Une présomption irréfragable :",["Ne peut être renversée par aucun moyen de preuve, sauf l'aveu judiciaire (ou le serment)","Peut être renversée par tout moyen","Ne peut être renversée que par un écrit","Est laissée à l'appréciation du juge"],"Elle s'impose au juge : c'est une preuve parfaite."],
+[6,"Doit-on prouver la loi devant le juge ?",["Non, c'est au juge de la connaître","Oui, en produisant le texte","Oui, par un témoin","Seulement en appel"],"La preuve porte sur les faits ou l'acte juridique."],
+[6,"Un fait juridique est :",["Un événement, volontaire ou non, produisant des effets de droit non recherchés par son auteur","Un acte volontaire destiné à produire des effets voulus","Un contrat écrit","Une décision de justice"],"Ex. : accident, décès, vol, inondation."],
+[6,"Lequel est un ACTE juridique ?",["Un testament","Un accident de la circulation","Un décès","Une inondation"],"Acte = manifestation de volonté destinée à produire des effets de droit (contrat, prêt, testament)."],
+[6,"La preuve d'un fait juridique :",["Ne peut pas être préconstituée et se fait par des éléments postérieurs (témoignage, constat, photo)","Exige toujours un acte authentique","Est impossible","Doit être faite avant le fait"],"La preuve d'un acte juridique est plus exigeante (écrit préconstitué)."],
+[6,"Lesquelles sont des preuves PARFAITES ?",["Écrit (authentique ou sous seing privé), aveu judiciaire, serment décisoire, présomptions irréfragables","Témoignages, SMS, courriels","Présomptions judiciaires et aveu extrajudiciaire","Factures et photos"],"Les preuves parfaites s'imposent au juge."],
+[6,"L'acte authentique est rédigé par :",["Un officier public (notaire, commissaire de justice, greffier)","Les parties seules","Un avocat seul","Un expert-comptable"],"Avec les solennités requises."],
+[6,"L'acte authentique fait foi :",["Jusqu'à inscription de faux","Jusqu'à preuve du contraire","Selon l'appréciation du juge","Pendant 5 ans"],"Le faux ne peut être prononcé qu'après une procédure lourde."],
+[6,"L'acte sous signature privée fait foi :",["Jusqu'à preuve du contraire","Jusqu'à inscription de faux","Jamais","Seulement entre commerçants"],"On ne peut pas prouver par témoignage contre ou outre son contenu."],
+[6,"Pierre et son locataire rédigent un bail, mais le locataire n'a pas signé. L'écrit est-il parfait ?",["Non : sans signature, l'acte n'a pas de valeur probante","Oui, le bail est rédigé","Oui, car c'est un bail","Oui si Pierre a signé"],"La signature identifie l'auteur et manifeste son consentement."],
+[6,"David achète la voiture de Pierre 2 000 € ; ils signent un seul exemplaire. L'écrit est-il parfait ?",["Non : un contrat synallagmatique doit être établi en autant d'originaux que de parties","Oui, la signature suffit","Oui car < 5 000 €","Non car il faut un notaire"],"Exception : exemplaire unique déposé chez un tiers ou format électronique accessible à tous."],
+[6,"Un contrat de vente établi en un seul exemplaire (sans exception applicable) :",["Est nul comme mode de preuve, mais le contrat reste valable","Est nul en tant que contrat","Reste une preuve parfaite","Devient un acte authentique"],"La formalité du double concerne la preuve, pas la validité du contrat."],
+[6,"David prête 500 € à Elsa : le contrat signé laisse le montant en blanc. L'écrit est-il parfait ?",["Non : l'engagement de payer une somme doit mentionner le montant en lettres et en chiffres","Oui, les deux ont signé","Oui, car c'est un prêt","Oui si c'est fait en double"],"Mention obligatoire pour un acte unilatéral (reconnaissance de dette, caution)."],
+[6,"Dans une reconnaissance de dette, la somme en chiffres et la somme en lettres diffèrent :",["La somme en lettres prévaut","La somme en chiffres prévaut","L'acte est nul","Le juge choisit la plus faible"],"Règle de la mention en lettres et en chiffres."],
+[6,"Pourquoi une reconnaissance de dette n'a-t-elle pas besoin d'être faite en double ?",["C'est un acte unilatéral : seule une partie s'oblige","Parce qu'elle est authentique","Parce qu'elle est inférieure à 1 500 €","Parce qu'elle est orale"],"Le double ne concerne que les contrats synallagmatiques."],
+[6,"La signature électronique doit notamment être :",["Authentique, infalsifiable, non réutilisable, inaltérable, irrévocable","Manuscrite puis scannée","Validée par un notaire","Envoyée par SMS"],"Sa fiabilité repose sur un certificat électronique qualifié."],
+[6,"L'aveu judiciaire :",["Fait foi contre son auteur, est irrévocable et lie le juge","Est laissé à l'appréciation du juge","Peut être rétracté librement","Est fait hors procès"],"C'est une preuve parfaite. L'aveu extrajudiciaire, lui, est imparfait."],
+[6,"Lesquelles sont des preuves IMPARFAITES ?",["SMS, courriels, témoignages, présomptions judiciaires, aveu extrajudiciaire","Acte authentique et aveu judiciaire","Serment décisoire","Présomptions irréfragables"],"Le juge apprécie souverainement leur valeur."],
+[6,"Albert produit une lettre de son voisin Ernest attestant avoir entendu Albert prévenir Claude de l'état de la tondeuse. Cette lettre est :",["Un témoignage, preuve imparfaite","Un acte authentique","Un aveu judiciaire","Une présomption irréfragable"],"Le témoignage est une déclaration d'un tiers sur ce qu'il a constaté."],
+[6,"Les présomptions judiciaires ne sont admises que si elles sont :",["Graves, précises et concordantes, et lorsque la preuve par tout moyen est admise","Écrites","Signées par les parties","Établies par un notaire"],"Conclusions que le magistrat tire d'un fait connu."],
+[6,"Le principe en matière d'administration de la preuve est :",["La liberté de la preuve (par tout moyen admis par la loi)","L'écrit obligatoire pour tout","Le témoignage obligatoire","L'aveu obligatoire"],"Exception : actes juridiques supérieurs à 1 500 €."],
+[6,"Un acte juridique portant sur une somme supérieure à ______ doit être prouvé par écrit :",["1 500 €","5 000 €","10 000 €","500 €"],"Acte authentique ou sous seing privé, sauf exceptions."],
+[6,"Une convention bancaire donne valeur probante au ticket de carte bleue (code composé). C'est possible car :",["Les règles de preuve ne sont pas d'ordre public : on peut conclure une convention sur la preuve","Le ticket est un acte authentique","Le montant est toujours < 1 500 €","La banque est un officier public"],"Exception à l'exigence d'un écrit."],
+[6,"Un prêt de 3 000 € entre un père et son fils, sans écrit, peut être prouvé par tout moyen grâce à :",["L'impossibilité morale de se procurer un écrit","La convention sur la preuve","La copie fiable","La présomption irréfragable"],"Relations familiales, amicales ou de subordination."],
+[6,"Un incendie a détruit le contrat écrit. On invoque :",["L'impossibilité matérielle (force majeure)","L'impossibilité morale","Le commencement de preuve par écrit","L'aveu extrajudiciaire"],"Aussi : personne illettrée."],
+[6,"Entre commerçants, pour un acte de commerce, la preuve est :",["Libre (factures, livres comptables, bons de commande…)","Toujours par acte authentique","Impossible au-delà de 1 500 €","Uniquement testimoniale"],"Exception à l'exigence d'un écrit."],
+[6,"Dans un acte mixte (commerçant / non-commerçant), la liberté de la preuve bénéficie :",["Au non-commerçant seulement","Au commerçant seulement","Aux deux","À aucun"],"Le commerçant doit respecter les règles générales (écrit au-delà de 1 500 €)."],
+[6,"Le commencement de preuve par écrit suppose :",["Un écrit, émanant de celui contre qui la demande est formée, qui rend vraisemblable le fait allégué","Un acte authentique incomplet","Un témoignage écrit d'un tiers","Une facture du demandeur"],"Il doit ensuite être complété par d'autres moyens (témoignages, présomptions)."],
+[6,"Une copie fiable a :",["La même force probante que l'original","Aucune valeur","Une valeur inférieure à un témoignage","La valeur d'un acte authentique dans tous les cas"],"Présumées fiables : copie exécutoire authentique, copie identique garantie (horodatage, cachet électronique, signature qualifiée)."],
+[6,"En matière civile, une preuve obtenue de manière déloyale ou illicite est en principe :",["Irrecevable","Recevable","Toujours recevable si elle est vraie","Transmise au parquet"],"Atteinte à la vie privée, au droit à l'image, fraude, violence, vol…"],
+[6,"En matière pénale, une preuve obtenue de manière déloyale est :",["Admise : la manifestation de la vérité prime","Toujours irrecevable","Admise uniquement si écrite","Admise seulement par la Cour EDH"],"Différence clé entre civil et pénal."],
+[6,"Un employeur prouve un vol grâce à une caméra non portée à la connaissance du salarié. Cette preuve est :",["Irrecevable (déloyale)","Recevable","Une preuve parfaite","Une présomption irréfragable"],"Exemple du cours."],
+[6,"Selon la jurisprudence récente, une preuve déloyale peut être admise si :",["Elle est indispensable à l'exercice du droit et l'atteinte aux droits fondamentaux est proportionnée","Elle est écrite","Le juge la trouve convaincante","Elle a été obtenue par un avocat"],"Influence de la Cour EDH (ex. : enregistrement clandestin d'un harcèlement)."],
+[6,"Des SMS produits par leur destinataire constituent :",["Une preuve loyale (l'expéditeur sait qu'ils sont enregistrés), sauf violence ou fraude","Une preuve toujours déloyale","Un acte authentique","Une preuve interdite"],"Ils restent néanmoins une preuve imparfaite."],
+[6,"Un enregistrement audio clandestin peut être retenu si :",["Il est indispensable et l'atteinte à la vie privée est strictement proportionnée","Il dure moins de 5 minutes","Il est réalisé par un huissier","Jamais"],"Conditions cumulatives."]
+];
+
+// ---------- FICHES ----------
+const FICHES = {
+1: `
+<h3>1. Notion de droit</h3>
+<p><b>Droit objectif</b> (ou <b>droit positif</b>) : ensemble des règles de conduite obligatoires qui organisent les rapports entre individus et sont <b>sanctionnées par l'autorité publique</b> (loi, coutume).</p>
+<p><b>Droits subjectifs</b> : prérogatives individuelles reconnues aux sujets de droit par le droit objectif. Ex. : la règle du vote à 18 ans = droit objectif ; le vote du citoyen majeur = droit subjectif. L'art. 544 C. civ. (droit objectif) fonde le droit de propriété (subjectif).</p>
+<p>Les droits subjectifs sont <b>patrimoniaux</b> ou <b>extrapatrimoniaux</b>.</p>
+<h3>2. Finalités</h3>
+<ul>
+<li>Assurer la <b>sécurité des personnes et des biens</b> (premier objectif).</li>
+<li>Exprimer des valeurs (égalité femmes-hommes dans la Constitution).</li>
+<li>Protéger contre les <b>abus de la société</b> : pas de peine sans loi.</li>
+<li>Protéger les individus <b>les uns contre les autres</b> : trêve hivernale.</li>
+<li>Protéger l'individu <b>contre lui-même</b> : interdiction de vendre le corps humain.</li>
+</ul>
+<h3>3. Caractères de la règle de droit</h3>
+<ul>
+<li><b>Générale et impersonnelle</b> : s'applique à tous ceux qui sont dans la même situation (art. L2 Code électoral). Des distinctions justifiées restent possibles (âge).</li>
+<li><b>Obligatoire et coercitive</b> :
+ <ul><li><b>Impérative</b> : on ne peut pas y déroger (impôts).</li>
+ <li><b>Supplétive</b> : s'applique sauf volonté contraire (communauté réduite aux acquêts).</li>
+ <li><b>Dispositive</b> : ne s'applique que si on le choisit (séparation de biens par contrat).</li></ul>
+ Sanctions : <b>punition</b>, <b>réparation</b>, <b>exécution forcée</b> (+ nullité, dommages et intérêts). « Nul ne peut se faire justice à lui-même » → passer par une action en justice.</li>
+<li><b>Permanente</b> : sécurité juridique = stabilité, mais évolution possible (vote des femmes 1944, mariage pour tous 2013).</li>
+</ul>
+<h3>4. Droit, morale, éthique</h3>
+<p><b>Morale</b> : personnelle et subjective, sanction <b>informelle</b> (remords, désapprobation). Le droit s'en inspire (vol, meurtre, bonne foi), peut s'y opposer (<b>prescription</b>) ou la faire évoluer (abolition de la peine de mort, loi du <b>9 octobre 1981</b>).</p>
+<p><b>Éthique</b> : principes de conduite dans une profession ; proche de la <b>déontologie</b> (règles et devoirs d'une profession).</p>
+<h3>5. Divisions du droit</h3>
+<p>Droit national / international ; droit public / droit privé.</p>
+<table><tr><th>Droit public</th><th>Droit privé</th></tr>
+<tr><td>Rapports impliquant des personnes publiques. But : <b>intérêt général</b>, souvent impératif.<br>Constitutionnel, administratif, fiscal.</td><td>Rapports entre personnes privées. But : <b>conciliation des intérêts</b>, plus de liberté.<br>Civil, commercial, sociétés, social, consommation, comptable.</td></tr></table>
+<p><b>À la frontière</b> : droit pénal (l'État punit / relations privées) et droit de l'environnement (acteurs publics et privés).</p>`,
+2: `
+<h3>1. Les sources (de la plus haute à la plus basse)</h3>
+<p><b>Bloc de constitutionnalité</b> : Constitution du <b>4 octobre 1958</b>, <b>DDHC 1789</b>, <b>Préambule 1946</b> (droits sociaux), <b>Charte de l'environnement 2004</b>.</p>
+<p><b>Bloc international</b> : traités (négociés, signés, ratifiés, conformes à la Constitution, appliqués par les autres) → effet en France selon l'<b>art. 55</b>.</p>
+<p><b>Conseil de l'Europe</b> (traité de Londres 1949, 46 États) : <b>CEDH</b> adoptée le <b>4 novembre 1950</b> ; <b>Cour EDH</b> créée en 1959, à <b>Strasbourg</b>.</p>
+<p><b>Droit de l'UE</b> :</p>
+<ul><li><b>Primaire</b> : traités (Rome → TFUE ; Maastricht → TUE). Compétences exclusives (art. 3 TFUE) : union douanière, concurrence, politique monétaire euro, politique commerciale.</li>
+<li><b>Dérivé</b> : <b>règlement</b> &gt; <b>directive</b> &gt; décision &gt; recommandations et avis.<br>Règlement = obligatoire en tout, <b>directement applicable</b> (RGPD, applicable 25 mai 2018).<br>Directive = obligation de <b>résultat</b>, <b>transposition</b> obligatoire dans un délai (CSRD, transposée par ordonnance du 6 déc. 2023).</li></ul>
+<p><b>Bloc de légalité</b> : la loi = texte voté par le Parlement dans les matières de l'<b>art. 34</b>. Le reste relève du règlement (<b>art. 37</b>).</p>
+<ul><li>Loi <b>impérative</b> (nullité de la GPA) / <b>supplétive</b> (régime matrimonial).</li>
+<li>Lois <b>ordinaires</b> (la majorité), <b>constitutionnelles</b> (modifient la Constitution), <b>référendaires</b> (art. 11), <b>organiques</b> (précisent la Constitution).</li>
+<li>Adoption rapide : art. <b>44 al. 3</b> et <b>49-3</b>.</li>
+<li><b>Ordonnance</b> : Gouvernement, domaine de la loi, après <b>loi d'habilitation</b> ; valeur législative seulement si <b>ratifiée expressément</b> (depuis 2008).</li></ul>
+<p><b>Bloc réglementaire</b> : pouvoir du <b>Premier ministre</b> et du <b>Président</b> (délégations : ministres, préfets, maires). Règlements <b>d'application</b> (décrets d'application) / <b>autonomes</b> (art. 37). Hiérarchie : décret en Conseil d'État &gt; décret en Conseil des ministres &gt; décret simple &gt; arrêté ministériel &gt; arrêté local.</p>
+<p><b>Sources indirectes</b> : <b>usages</b> (art. 1194 C. civ.), <b>jurisprudence</b> (Cour de cassation = interprétation uniforme), <b>doctrine</b> (écrits des juristes, pas source directe).</p>
+<h3>2. Procédure législative</h3>
+<ol><li>Initiative : <b>projet</b> (Gouvernement) / <b>proposition</b> (parlementaire).</li>
+<li>Examen en commission, séance publique, vote.</li>
+<li><b>Navette</b> AN ↔ Sénat ; en cas de désaccord, <b>CMP</b> ; l'AN peut avoir le dernier mot.</li>
+<li><b>Promulgation</b> par le Président sous <b>15 jours</b>.</li>
+<li>Publication au <b>JO</b>, entrée en vigueur le <b>lendemain</b> en principe.</li></ol>
+<h3>3. Conflits de normes et contrôles</h3>
+<p>La norme inférieure respecte la supérieure. Suprématie de la Constitution ; <b>principe de légalité</b> (règlements soumis à la loi).</p>
+<table><tr><th>Contrôle</th><th>Quand / qui</th><th>Effet</th></tr>
+<tr><td><b>A priori</b></td><td>Avant promulgation ; saisine : PR, PM, présidents AN/Sénat, 60 députés ou 60 sénateurs</td><td>Disposition non conforme non promulguée</td></tr>
+<tr><td><b>QPC</b> (a posteriori)</td><td>Pendant un procès ; filtre juridiction → Cour de cassation → Conseil constitutionnel (<b>3 mois</b>)</td><td>Disposition <b>abrogée</b></td></tr>
+<tr><td><b>Conventionnalité</b></td><td>Juridictions ordinaires (judiciaires et administratives)</td><td>Loi <b>écartée</b> dans le litige, <b>pas abrogée</b></td></tr></table>
+<h3>4. Arrêt Cass. soc. 24 avril 2001</h3>
+<p>Conflit entre l'<b>art. 6.1 CEDH</b> (procès équitable) et l'<b>art. 29 de la loi du 19 janvier 2000</b> (validation favorable à l'association dans un procès en cours). La Cour <b>rejette le pourvoi</b> : sauf impérieux motif d'intérêt général, le législateur ne peut s'ingérer dans un litige en cours → la loi est <b>écartée</b> (contrôle de conventionnalité, art. 55).</p>
+<h3>5. Séparation des pouvoirs</h3>
+<p>Législatif : Parlement (AN + Sénat, art. 24). Exécutif : Président + Gouvernement. Judiciaire : juridictions (deux ordres). Conseil constitutionnel : conformité à la Constitution.</p>`,
+3: `
+<h3>1. Deux ordres de juridiction</h3>
+<table><tr><th></th><th>Ordre administratif</th><th>Ordre judiciaire</th></tr>
+<tr><td>Litiges</td><td>Contre l'administration (État, collectivités, hôpitaux…)</td><td>Entre personnes privées (civil) + infractions (pénal)</td></tr>
+<tr><td>1re instance</td><td>Tribunal administratif</td><td>TJ, tribunal de proximité, commerce, prud'hommes / police, correctionnel, cour criminelle, assises</td></tr>
+<tr><td>Appel</td><td>Cour administrative d'appel</td><td>Cour d'appel (cour d'assises en criminel)</td></tr>
+<tr><td>Cassation</td><td>Conseil d'État (+ rôle consultatif)</td><td>Cour de cassation</td></tr></table>
+<p>Le juge administratif peut <b>annuler</b> (permis de construire), <b>condamner à réparer</b> (hôpital), <b>réformer</b> (résultats électoraux).</p>
+<h3>2. Compétence matérielle — civil</h3>
+<ul>
+<li><b>Tribunal judiciaire</b> (fusion TGI + TI) : droit commun, 3 magistrats (ou juge unique). Compétence <b>exclusive</b> : famille (divorce, filiation), successions, propriété intellectuelle (contrefaçon), certains baux commerciaux.</li>
+<li><b>Tribunal de proximité</b> : ≤ <b>10 000 €</b>, juge unique ; bornage, plantations, élagage, servitudes. <b>JCP</b> : tutelle/curatelle, baux d'habitation, crédit conso, surendettement.</li>
+<li><b>Tribunal de commerce</b> : juges <b>consulaires</b> élus par leurs pairs, bénévoles. <b>Acte mixte</b> : non-commerçant demandeur → option (civil ou commerce) ; commerçant demandeur → juridiction civile.</li>
+<li><b>Conseil de prud'hommes</b> : paritaire (salariés/employeurs), litiges individuels du contrat de travail.</li></ul>
+<h3>3. Compétence matérielle — pénal</h3>
+<table><tr><th>Infraction</th><th>Juridiction</th></tr>
+<tr><td>Contravention (5 classes)</td><td>Tribunal de police</td></tr>
+<tr><td>Délit (vol, escroquerie…)</td><td>Tribunal correctionnel (jusqu'à 10 ans, voire plus)</td></tr>
+<tr><td>Crime puni de 15 ou 20 ans (hors récidive)</td><td>Cour criminelle départementale : 5 magistrats (président + 4), appel → cour d'assises</td></tr>
+<tr><td>Crimes les plus graves</td><td>Cour d'assises : président + 2 assesseurs + <b>6 jurés</b></td></tr></table>
+<h3>4. Compétence territoriale</h3>
+<p>Principe : <b>domicile du défendeur</b> (siège social pour une société).<br>Options : contrat → lieu d'<b>exécution</b> / livraison ; responsabilité → lieu du <b>fait dommageable</b> ou du dommage ; immobilier → lieu de l'<b>immeuble</b>.<br><b>Clause attributive</b> : seulement territoriale, <b>très apparente</b>, <b>entre commerçants</b>.</p>
+<h3>5. Degrés de juridiction</h3>
+<ul><li>1re instance → <b>jugement</b>. En premier et dernier ressort : pas d'appel, pourvoi possible.</li>
+<li>Appel → <b>arrêt</b> ; réexamen en <b>fait et en droit</b> ; confirmer ou <b>infirmer</b>.</li>
+<li>Cassation : <b>juge du droit</b>, pas un 3e degré. Issues : <b>rejet</b>, <b>cassation avec renvoi</b>, <b>cassation sans renvoi</b>.</li></ul>
+<h3>6. Juridictions européennes</h3>
+<p><b>Cour EDH</b> (Conseil de l'Europe, Strasbourg, France ratifie en 1974) : pas une cour d'appel, ne peut pas annuler une décision nationale ; épuisement des voies internes. Ex. : garde à vue → loi du 14 avril 2011 (+ Cons. const. 30 juillet 2010).</p>
+<p><b>CJUE</b> : recours en <b>manquement</b> (État), <b>annulation</b> (acte), <b>carence</b> (inaction), <b>responsabilité</b> ; <b>question préjudicielle</b> posée par un juge national. Deux juridictions : Cour de justice + <b>Tribunal de l'UE</b> (recours directs des particuliers/entreprises). Ex. : congés payés et maladie → loi du 22 avril 2024.</p>
+<h3>7. Magistrats et juges non professionnels</h3>
+<p>Formés à l'<b>ENM</b>. <b>Siège</b> : jugent, <b>inamovibles</b>, indépendants (JAF, juge des enfants, juge d'instruction…). <b>Parquet</b> (ministère public) : action publique, requiert, debout ; procureur de la République (TJ), procureur général (CA) ; sous l'autorité du garde des Sceaux, sans instructions individuelles.</p>
+<p>Juges non professionnels : juges <b>consulaires</b> (commerce), <b>conseillers prud'hommes</b>.</p>
+<h3>8. Arrêt Ass. plén. 7 juillet 2006</h3>
+<p>Gilbert Y. réclame un salaire différé à son frère (rejeté), puis la même somme sur l'enrichissement sans cause. Problème : un nouveau fondement juridique change-t-il la « cause » au sens de l'autorité de la chose jugée (art. 1351, aujourd'hui <b>1355</b> : même chose, même cause, mêmes parties) ? Réponse : <b>non</b>, le demandeur doit présenter <b>dès la première instance tous ses moyens</b> (concentration des moyens) → demande irrecevable, pourvoi rejeté.</p>`,
+4: `
+<h3>1. Notions</h3>
+<p><b>Demandeur</b> : prend l'initiative. <b>Défendeur</b> : contre qui la demande est formée. Introduction par <b>assignation</b> (rédigée par un avocat, délivrée par un <b>commissaire de justice</b>).</p>
+<p><b>Action en justice</b> : droit d'être entendu par le juge sur ses prétentions pour qu'il les dise bien ou mal fondées.</p>
+<p>Recevabilité : <b>capacité</b>, <b>intérêt</b>, <b>qualité</b> + <b>délais</b>.</p>
+<h3>2. Capacité à agir</h3>
+<ul><li>Mineur non émancipé : <b>représenté</b> (parents, tuteur).</li>
+<li>Majeur sous <b>tutelle</b> : <b>représenté</b> par le tuteur.</li>
+<li>Majeur sous <b>curatelle</b> : capable, mais parfois <b>assisté</b> du curateur.</li>
+<li>Non-respect → nullité de l'assignation (Cass. 23 février 2011).</li>
+<li>Personnes morales : capables si régulièrement constituées, représentées par une personne physique. Groupement sans personnalité → ne peut agir.</li>
+<li>Association : dans le cadre de son <b>objet social</b> ; président sans pouvoir statutaire → <b>mandat spécial</b> (Cass. 19 nov. 2002).</li></ul>
+<table><tr><th>Société</th><th>Représentant</th></tr>
+<tr><td>SARL, SNC, société civile</td><td>Gérant</td></tr>
+<tr><td>SA classique</td><td>DG ou PDG</td></tr>
+<tr><td>SA à directoire</td><td>Président du directoire</td></tr>
+<tr><td>SAS</td><td>Président</td></tr></table>
+<p>Défaut de capacité ou de pouvoir → <b>nullité</b> de l'acte de procédure.</p>
+<h3>3. Intérêt et qualité</h3>
+<p><b>Art. 31 CPC</b> : action ouverte à ceux qui ont un <b>intérêt légitime</b> au succès ou au rejet d'une prétention.</p>
+<p><b>Intérêt</b> : avantage personnel ; <b>légitime</b> (situation protégée — concubin non admis avant 1970), <b>direct et personnel</b> (pas à la place d'autrui ni pour le seul intérêt général). Ex. : M. Clément et le saxophone.</p>
+<p><b>Qualité</b> : titre juridique pour agir quand la loi restreint (divorce → époux ; recherche de paternité → enfant ou son représentant).</p>
+<h3>4. Délais</h3>
+<ul><li><b>Prescription</b> : droit commun <b>5 ans</b> (actions personnelles/mobilières), à compter du jour où l'on a connu ou aurait dû connaître les faits ; actions réelles immobilières <b>30 ans</b>.</li>
+<li><b>Forclusion</b> : expiration d'un délai légal pour agir (voies de recours). Appel : <b>1 mois</b> ; pourvoi : <b>2 mois</b>.</li></ul>
+<h3>5. Avocat</h3>
+<p><b>Obligatoire</b> : tribunal judiciaire ; tribunal de commerce si &gt; <b>10 000 €</b> ; certaines matières exclusives quel que soit le montant (contrefaçon de droits d'auteur, bail commercial).<br><b>Non obligatoire</b> : demande ≤ 10 000 € quand les parties peuvent se défendre seules ; certaines matières du JCP.</p>`,
+5: `
+<h3>1. Vue d'ensemble</h3>
+<p>MARD : <b>conciliation</b>, <b>médiation</b>, <b>transaction</b> (amiables) et <b>arbitrage</b> (juridictionnel privé). Complément, pas concurrent, de la justice étatique.</p>
+<p>Recours : <b>imposé par la loi</b>, <b>proposé/ordonné par le juge</b>, ou à l'<b>initiative des parties</b>. Le tiers ne tranche pas et est tenu à la <b>confidentialité</b>.</p>
+<h3>2. Conciliation vs médiation</h3>
+<table><tr><th></th><th>Conciliateur</th><th>Médiateur</th></tr>
+<tr><td>Statut</td><td>Auxiliaire de justice <b>bénévole, assermenté</b>, nommé par le premier président de la CA</td><td>Personne physique ou morale</td></tr>
+<tr><td>Coût</td><td><b>Gratuit</b>, avocat non obligatoire</td><td>Généralement <b>rémunéré</b> (aide juridictionnelle possible)</td></tr>
+<tr><td>Rôle</td><td>Actif, peut <b>proposer une solution</b>, se rendre sur les lieux, entendre des personnes</td><td>Facilite le dialogue ; pas forcément de solution proposée, pas de pouvoir d'instruction</td></tr></table>
+<p>Domaine : droits dont on a la <b>libre disposition</b> (bail, consommation, voisinage, copropriété, rural). Exclu : <b>état des personnes</b>.</p>
+<p>À la demande du juge : depuis le <b>1er sept. 2025</b>, injonction de réunion d'information ; absence sans motif → <b>amende civile jusqu'à 10 000 €</b> (art. 1533-3 CPC).</p>
+<p><b>Obligatoire</b> avant saisine : demandes ≤ <b>5 000 €</b>, voisinage, bornage, servitudes, plantations, distances de construction, curage des fossés. Sinon → <b>irrecevabilité</b>. Conciliateur muet <b>3 mois</b> → saisine directe du juge.</p>
+<p><b>Prud'hommes</b> : bureau de conciliation et d'orientation (<b>BCO</b>) puis bureau de jugement.</p>
+<p>Résultat : <b>constat d'accord</b> (homologation → force exécutoire), <b>constat d'échec</b>, <b>constat de carence</b> (partie absente). 2023 : ~1 dossier sur 2 aboutit.</p>
+<p>Médiations spécifiques : <b>consommation</b> (gratuite pour le consommateur, coordonnées obligatoires chez le pro), <b>publique</b> (<b>Défenseur des droits</b>, AAI, gratuit). Médiation familiale, en ligne.</p>
+<h3>3. Clauses de règlement amiable</h3>
+<p>Valables si <b>claires et précises</b> (désignation du tiers, mission, caractère obligatoire) et <b>acceptées</b> (attention aux CGV séparées). Consommateur : clause pouvant être <b>abusive</b>, inopposable. Effet : <b>irrecevabilité temporaire</b> jusqu'à la mise en œuvre de la tentative.</p>
+<h3>4. Transaction</h3>
+<p>Contrat qui termine ou prévient une contestation par des <b>concessions réciproques</b> (réelles, pas symboliques). Pas sur les droits d'<b>ordre public</b> (état des personnes, capacité, mariage, divorce). Écrit. Effets : obligatoire, met fin au litige ; <b>homologation</b> → force exécutoire (saisies).</p>
+<h3>5. Arbitrage</h3>
+<p>Arbitres privés qui <b>tranchent</b> : <b>sentence arbitrale</b> (autorité de la chose jugée, mais exécution forcée via l'<b>exequatur</b>). Payant, surtout entre pros / commerce international.</p>
+<ul><li>Convention écrite à peine de nullité : <b>clause compromissoire</b> (avant le litige ; interdite aux consommateurs et dans le contrat de travail) / <b>compromis</b> (après le litige ; désigne les arbitres et l'objet).</li>
+<li>Tribunal arbitral : nombre <b>impair</b>, majorité ; indépendance, impartialité ; récusation possible. Statue en droit, ou en <b>équité</b> si <b>amiable composition</b>.</li>
+<li>Juge étatique saisi → se déclare <b>incompétent</b> (sauf convention manifestement nulle et arbitres non saisis).</li>
+<li>Pas d'<b>appel</b> sauf prévu ; <b>recours en annulation</b> possible.</li>
+<li>+ : rapidité, souplesse, expertise, discrétion, international. − : <b>coût</b>, indépendance à garantir, pas d'appel.</li></ul>`,
+6: `
+<h3>1. Charge de la preuve (qui ?)</h3>
+<p><b>Art. 1353 C. civ.</b> : celui qui réclame l'exécution d'une obligation la prouve ; celui qui se prétend libéré prouve le paiement. Le <b>demandeur</b> prouve d'abord ; le défendeur qui avance un fait devient demandeur à la preuve (bailleur prouve le bail → locataire prouve le paiement).</p>
+<p><b>Présomptions légales</b> : déplacent la charge de la preuve.</p>
+<table><tr><th>Type</th><th>Preuve contraire</th><th>Exemple</th></tr>
+<tr><td>Simple</td><td>Oui, par tout moyen</td><td>Paternité du mari (art. 312, simple depuis 1972) ; bonne foi présumée ; accident du travail</td></tr>
+<tr><td>Mixte</td><td>Seulement par certains moyens</td><td>Mur mitoyen « sauf titre ou marque du contraire »</td></tr>
+<tr><td>Irréfragable</td><td>Non (sauf aveu/serment)</td><td>Publication au bureau des hypothèques : connaissance « indiscutable »</td></tr></table>
+<h3>2. Objet de la preuve (quoi ?)</h3>
+<p>La loi ne se prouve pas (le juge la connaît). On prouve un <b>fait</b> ou un <b>acte</b> juridique.</p>
+<ul><li><b>Fait juridique</b> : effets <b>non recherchés</b> (accident, décès, vol, inondation) → preuve <b>non préconstituée</b>, par tout moyen (témoignage, constat, photos).</li>
+<li><b>Acte juridique</b> : effets <b>voulus</b> (vente, bail, prêt, testament) → preuve <b>préconstituée par écrit</b>.</li></ul>
+<h3>3. Modes de preuve (comment ?)</h3>
+<p><b>Parfaites</b> (s'imposent au juge) : écrit (<b>acte authentique</b>, <b>sous seing privé</b>), <b>aveu judiciaire</b>, <b>serment décisoire</b>, <b>présomptions irréfragables</b>.</p>
+<ul><li><b>Acte authentique</b> : officier public (notaire, commissaire de justice, greffier) → fait foi <b>jusqu'à inscription de faux</b>.</li>
+<li><b>Sous seing privé</b> : signé par les parties → fait foi <b>jusqu'à preuve du contraire</b>. Conditions : <b>signature</b> ; <b>double</b> pour les contrats synallagmatiques (sinon nul comme preuve, contrat valable ; sauf dépôt chez un tiers ou format électronique) ; acte unilatéral de payer → somme <b>en lettres et en chiffres</b> (les lettres prévalent).</li>
+<li><b>Électronique</b> : même valeur si signature authentique, infalsifiable, non réutilisable, inaltérable, irrévocable (certificat qualifié).</li>
+<li><b>Aveu judiciaire</b> : en cours d'instance, irrévocable, lie le juge.</li></ul>
+<p><b>Imparfaites</b> (appréciées par le juge) : autres écrits (SMS, mails, factures), <b>témoignages</b>, <b>présomptions judiciaires</b> (graves, précises, concordantes), <b>aveu extrajudiciaire</b>.</p>
+<h3>4. Administration de la preuve</h3>
+<p>Principe : <b>liberté</b> de la preuve. Exception : acte juridique &gt; <b>1 500 €</b> → écrit.</p>
+<p>Exceptions à l'écrit : <b>convention sur la preuve</b> (ticket CB + code) ; <b>impossibilité morale</b> (famille, amis, subordination) ou <b>matérielle</b> (illettrisme, incendie, vol) ; <b>commerçants</b> (preuve libre ; acte mixte : liberté pour le seul non-commerçant) ; <b>commencement de preuve par écrit</b> (écrit émanant de l'adversaire rendant vraisemblable, à compléter) ; <b>copie fiable</b> (même force que l'original).</p>
+<h3>5. Loyauté</h3>
+<p>Preuve <b>déloyale ou illicite</b> : <b>irrecevable en civil</b>, admise en <b>pénal</b>. Ex. : caméra cachée non annoncée au salarié → irrecevable.</p>
+<p>Assouplissement (influence Cour EDH) : preuve déloyale admise si <b>indispensable</b> et atteinte <b>proportionnée</b> (enregistrement d'un harcèlement). SMS = preuve loyale (sauf violence/fraude).</p>
+<h3>6. Méthode pour les cas pratiques « écrit parfait ? »</h3>
+<ol><li>Acte ou fait ? Montant &gt; 1 500 € ?</li><li>Signé par toutes les parties ?</li><li>Synallagmatique → autant d'originaux que de parties ?</li><li>Engagement unilatéral de payer → somme en lettres et en chiffres ?</li><li>Sinon : preuve imparfaite / exceptions.</li></ol>`
+};
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MIN=6e4,H=36e5,D=864e5;
+const INT=[0,10*MIN,D,3*D,7*D,15*D,30*D];
+const W=[4,3,2,1.2,.8,.6,.5];
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+const BANK=Q.map(([ch,q,o,e])=>({id:ch+'-'+hash(q),ch,q,o,e}));
+const BY={};BANK.forEach(x=>BY[x.id]=x);
+const LS='droitS7-v1';
+let S={cards:{},hist:[],upd:0};
+try{const r=localStorage.getItem(LS);if(r){const p=JSON.parse(r);if(p&&p.cards)S=p}}catch(e){}
+let syncMsg='Progression enregistrée sur ce téléphone / navigateur';
+let db=null,docRef=null,pushT=null;
+function save(){S.upd=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+ if(docRef){clearTimeout(pushT);pushT=setTimeout(()=>{docRef.set({state:JSON.stringify(S),upd:S.upd}).then(()=>{syncMsg='Progression synchronisée avec ton compte Claude'}).catch(()=>{})},1200)}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const card=id=>S.cards[id];
+const box=id=>card(id)?card(id).b:-1;
+function grade(id,ok){const now=Date.now();const c=S.cards[id]||{b:0,ok:0,ko:0};
+ if(ok){c.b=Math.min(c.b+1,6);c.ok++}else{c.b=0;c.ko++}
+ c.seen=1;c.due=now+INT[c.b];c.last=now;S.cards[id]=c}
+function status(id){const c=card(id);if(!c)return'new';if(c.b>=3)return'acq';if(c.b>=1)return'cours';return'rev'}
+function isDue(id){const c=card(id);return !c||c.due<=Date.now()}
+function wpick(pool,n){pool=pool.slice();const out=[];while(out.length<n&&pool.length){const ws=pool.map(id=>box(id)<0?3:W[box(id)]);let t=ws.reduce((a,b)=>a+b,0),r=Math.random()*t,i=0;for(;i<ws.length-1;i++){r-=ws[i];if(r<=0)break}out.push(pool.splice(i,1)[0])}return out}
+const chapIds=ch=>BANK.filter(x=>x.ch===ch).map(x=>x.id);
+const allIds=()=>BANK.map(x=>x.id);
+const fmt=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' '+new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+
+let view='accueil',param=null,sess=null,trainSel=new Set([1,2,3,4,5,6]),trainLen=15,onlyErr=false;
+const app=$('#app');
+
+function go(v,p){view=v;param=p??null;if(['accueil','fiches','entrainement','tests','stats'].includes(v)&&location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['accueil','fiches','entrainement','tests','stats'].includes(h)&&h!==view)go(h)});
+
+function tests(){return S.hist}
+function avg(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:null}
+function counts(ids){const c={acq:0,cours:0,rev:0,new:0};ids.forEach(id=>c[status(id)]++);return c}
+function masteryBar(ids){const c=counts(ids),n=ids.length;return `<div class="bar" role="img" aria-label="${c.acq} acquises sur ${n}"><i style="width:${c.acq/n*100}%;background:var(--ok)"></i><i style="width:${c.cours/n*100}%;background:#e0a020"></i><i style="width:${c.rev/n*100}%;background:var(--ko)"></i></div>`}
+const LEG=`<div class="legend"><span><i style="background:var(--ok)"></i>acquise (3 bonnes d'affilée)</span><span><i style="background:#e0a020"></i>en cours</span><span><i style="background:var(--ko)"></i>à revoir</span><span><i style="background:var(--line)"></i>jamais vue</span></div>`;
+
+function dial(v){const p=v==null?0:Math.max(0,Math.min(1,v/20));const r=56,c=2*Math.PI*r;
+ return `<div class="dial"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--robe)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" ${p?'':'opacity="0"'}/></svg><div class="v"><b>${v==null?'—':fmt(v)}</b><small>moyenne examens</small></div></div>`}
+
+function vHome(){const H_=tests(),EX=H_.filter(h=>h.m==='exam'),a=avg(EX.map(h=>h.s20));const due=allIds().filter(id=>card(id)&&isDue(id)).length;const nw=allIds().filter(id=>!card(id)).length;const all=allIds();
+ return `${sess&&!sess.done?`<button class="btn pri full" id="resume" style="margin-bottom:16px">Reprendre la session en cours</button>`:''}
+ <div class="card hero">${dial(a)}<div class="kv">
+ <div><span>Examens blancs faits</span><b>${EX.length}</b></div>
+ <div><span>Dernier examen</span><b>${EX.length?fmt(EX[EX.length-1].s20)+'/20':'—'}</b></div>
+ <div><span>Meilleure note</span><b>${EX.length?fmt(Math.max(...EX.map(h=>h.s20)))+'/20':'—'}</b></div>
+ <div><span>Questions acquises</span><b>${counts(all).acq} / ${all.length}</b></div></div></div>
+ <div style="margin-top:12px">${masteryBar(all)}${LEG}</div>
+ <div class="sec"><h2>Que veux-tu faire ?</h2><div class="grid2">
+ <button class="tile main" data-act="quick"><b>Réviser maintenant</b><span>${due?due+' question'+(due>1?'s':'')+' à revoir':'Rien à revoir'} · ${nw} jamais vue${nw>1?'s':''} — entraînement sans note</span></button>
+ <button class="tile" data-act="exam"><b>Examen blanc</b><span>20 questions mélangées, points négatifs</span></button>
+ <button class="tile" data-act="tests"><b>QCM par chapitre</b><span>10 questions notées /20</span></button>
+ <button class="tile" data-act="fiches"><b>Fiches</b><span>L'essentiel de chaque chapitre</span></button>
+ <button class="tile" data-act="train"><b>Entraînement libre</b><span>Choisis tes chapitres</span></button>
+ </div></div>
+ <p class="small muted" style="margin-top:22px">Astuce : sur ton téléphone, ouvre cette page puis « Ajouter à l'écran d'accueil » pour l'avoir comme une appli.</p>
+ <div class="sync" id="sync">${esc(syncMsg)}</div>`}
+
+function vFiches(){return `<div class="sec" style="margin-top:0"><h2>Fiches de révision</h2><div class="list">${CHAPS.map(c=>`<button class="li" data-fiche="${c.n}"><span class="num">${c.n}</span><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div></div>`}
+
+function vFiche(n){const c=CHAPS[n-1];const ids=chapIds(n);
+ return `<button class="back" data-go="fiches">‹ Toutes les fiches</button>
+ <span class="qtag">Chapitre ${n}</span><h2 style="font-size:28px">${esc(c.t)}</h2>
+ <div style="margin:14px 0 6px">${masteryBar(ids)}</div><p class="small muted" style="margin:0">${counts(ids).acq} / ${ids.length} questions acquises</p>
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-trainch="${n}">S'entraîner</button><button class="btn" data-chap="${n}">QCM noté</button></div>
+ <article class="fiche">${FICHES[n]}</article>
+ <div class="row" style="margin-top:24px">${n>1?`<button class="btn" data-fiche="${n-1}">‹ Chapitre ${n-1}</button>`:''}${n<6?`<button class="btn" data-fiche="${n+1}">Chapitre ${n+1} ›</button>`:''}</div>`}
+
+function vTrain(){const pool=allIds().filter(id=>trainSel.has(BY[id].ch));const due=pool.filter(id=>card(id)&&isDue(id)).length,nw=pool.filter(id=>!card(id)).length;
+ return `<div class="sec" style="margin-top:0"><h2>Entraînement</h2><p class="muted" style="margin-top:-4px">Pas de note, correction immédiate. Une question ratée revient vite ; une question réussie plusieurs fois d'affilée revient de plus en plus tard (10 min, 1 j, 3 j, 7 j, 15 j, 30 j).</p>
+ <div class="card"><b>Chapitres</b><div class="chips" style="margin-top:10px">${CHAPS.map(c=>`<button class="chip" aria-pressed="${trainSel.has(c.n)}" data-tch="${c.n}">${c.n}. ${esc(c.t.replace(/^Les? |^L'/,''))}</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="chip" data-tall="1">Tout</button><button class="chip" data-tall="0">Aucun</button></div>
+ <b style="display:block;margin-top:16px">Nombre de questions</b><div class="chips" style="margin-top:10px">${[10,15,25,50].map(n=>`<button class="chip" aria-pressed="${trainLen===n}" data-tlen="${n}">${n}</button>`).join('')}</div>
+ <p class="small muted">${pool.length} questions · ${due} à revoir · ${nw} jamais vues</p>
+ <button class="btn pri full" data-start="train" ${pool.length?'':'disabled'}>Commencer</button></div></div>`}
+
+function vTests(){const H_=tests();return `<div class="sec" style="margin-top:0"><h2>Examen blanc</h2>
+ <div class="card"><p style="margin-top:0">20 questions tirées dans les 6 chapitres. <b>+1</b> bonne réponse, <b>−0,5</b> mauvaise, <b>0</b> si tu passes (« Je ne sais pas »). Correction à la fin.</p><button class="btn pri full" data-act="exam">Lancer l'examen</button></div></div>
+ <div class="sec"><h2>QCM par chapitre</h2><p class="muted" style="margin-top:-4px">10 questions, 2 points chacune, sans points négatifs.</p><div class="list">${CHAPS.map(c=>{const hs=H_.filter(h=>h.m==='chap'&&h.ch===c.n);const a=avg(hs.map(h=>h.s20));return `<button class="li" data-chap="${c.n}"><span class="num">${c.n}</span><span><b>${esc(c.t)}</b><small>${hs.length?hs.length+' essai'+(hs.length>1?'s':'')+' · moyenne '+fmt(a)+'/20':'Pas encore fait'}</small></span><span aria-hidden="true">›</span></button>`}).join('')}</div></div>`}
+
+/* ---------- sessions ---------- */
+function buildTrain(chs,n){const pool=allIds().filter(id=>chs.has(BY[id].ch));const now=Date.now();
+ const rev=shuffle(pool.filter(id=>card(id)&&card(id).due<=now)).sort((a,b)=>card(a).b-card(b).b);
+ const nw=shuffle(pool.filter(id=>!card(id)));
+ let q=[];const nRev=Math.min(rev.length,Math.ceil(n*.7));q=rev.slice(0,nRev);q=q.concat(nw.slice(0,n-q.length));
+ if(q.length<n)q=q.concat(rev.slice(nRev,nRev+n-q.length));
+ if(q.length<n){const rest=pool.filter(id=>!q.includes(id)).sort((a,b)=>card(a).due-card(b).due);q=q.concat(rest.slice(0,n-q.length))}
+ return shuffle(q)}
+function start(mode,ch){let ids;
+ if(mode==='train')ids=buildTrain(ch?new Set([ch]):trainSel,trainLen);
+ else if(mode==='chap')ids=wpick(chapIds(ch),10);
+ else{const quota=shuffle([4,4,3,3,3,3]);ids=[];CHAPS.forEach((c,i)=>ids=ids.concat(wpick(chapIds(c.n),quota[i])));ids=shuffle(ids)}
+ sess={mode,ch:ch||null,queue:ids.map(id=>({id,ord:shuffle([0,1,2,3])})),i:0,ans:[],picked:null,revealed:false,done:false,requeue:{}};
+ view='quiz';render();window.scrollTo(0,0)}
+
+function vQuiz(){const s=sess,it=s.queue[s.i],x=BY[it.id];const total=s.queue.length;const L='ABCD';
+ const tr=s.mode==='train';const c=card(x.id);const lv=c?c.b:0;
+ let opts=it.ord.map((oi,k)=>{let cls='opt';if(tr&&s.revealed){if(oi===0)cls+=' good';else if(s.picked===k)cls+=' bad'}else if(s.picked===k)cls+=' sel';
+  return `<button class="${cls}" data-opt="${k}" ${tr&&s.revealed?'disabled':''}><span class="k">${L[k]}</span><span>${esc(x.o[oi])}</span></button>`}).join('');
+ const title={train:'Entraînement',chap:'QCM chapitre '+s.ch,exam:'Examen blanc'}[s.mode];
+ let foot='';
+ if(tr){foot=s.revealed?`<div class="expl"><b class="${s.lastOk?'okt':'kot'}">${s.lastOk?'Bonne réponse.':'Raté — elle reviendra bientôt.'}</b> ${esc(x.e)}</div><div class="actions"><button class="btn pri full" data-next>${s.i+1<total?'Suivante':'Terminer'}</button></div>`:''}
+ else foot=`<div class="actions"><button class="btn pri full" data-valid ${s.picked==null?'disabled':''}>${s.i+1<total?'Valider et continuer':'Valider et voir ma note'}</button>${s.mode==='exam'?`<button class="btn full" data-skip>Je ne sais pas (0 point)</button>`:''}</div>`;
+ return `<div class="qhead"><button class="back" data-quit>✕ Quitter</button><span>${title} · ${s.i+1}/${total}</span></div>
+ <div class="prog"><i style="width:${s.i/total*100}%"></i></div>
+ <span class="qtag">Chapitre ${x.ch} · ${esc(CHAPS[x.ch-1].t)}${tr?` · <span class="lvl" title="niveau">${[1,2,3].map(n=>`<i class="${lv>=n?'on':''}"></i>`).join('')}</span>`:''}</span>
+ <p class="qtext">${esc(x.q)}</p><div class="opts">${opts}</div>${foot}`}
+
+function answer(k){const s=sess;if(s.mode==='train'&&s.revealed)return;s.picked=k;
+ if(s.mode==='train'){const it=s.queue[s.i];const ok=it.ord[k]===0;s.revealed=true;s.lastOk=ok;grade(it.id,ok);s.ans.push({id:it.id,ok});
+  if(!ok){const r=s.requeue[it.id]||0;if(r<2){s.requeue[it.id]=r+1;const pos=Math.min(s.queue.length,s.i+4);s.queue.splice(pos,0,{id:it.id,ord:shuffle([0,1,2,3])})}}
+  save()}
+ render()}
+function next(skip){const s=sess,it=s.queue[s.i];
+ if(s.mode!=='train'){const pick=skip?null:s.picked;s.ans.push({id:it.id,ord:it.ord,pick,ok:pick!=null&&it.ord[pick]===0,skip:!!skip})}
+ s.i++;s.picked=null;s.revealed=false;
+ if(s.i>=s.queue.length)finish();else{render();window.scrollTo(0,0)}}
+function finish(){const s=sess;s.done=true;
+ if(s.mode!=='train'){const ok=s.ans.filter(a=>a.ok).length,sk=s.ans.filter(a=>a.skip).length,ko=s.ans.length-ok-sk;let raw,s20;
+  if(s.mode==='exam'){raw=ok-0.5*ko;s20=raw*20/s.ans.length}else{raw=ok*2;s20=ok*20/s.ans.length}
+  s.res={ok,ko,sk,s20};s.ans.forEach(a=>{if(!a.skip)grade(a.id,a.ok);else grade(a.id,false)});
+  S.hist.push({t:Date.now(),m:s.mode,ch:s.ch,s20:Math.round(s20*100)/100,ok,ko,sk,n:s.ans.length});save()}
+ view='result';render();window.scrollTo(0,0)}
+
+function vResult(){const s=sess;
+ if(s.mode==='train'){const uniq=[...new Set(s.ans.map(a=>a.id))];const okFirst=uniq.filter(id=>s.ans.find(a=>a.id===id).ok).length;
+  return `<div class="card score"><span class="muted">Session terminée</span><b>${uniq.length}</b><span>questions revues · ${okFirst} réussies du premier coup</span></div>
+  <div class="row" style="margin-top:16px"><button class="btn pri" data-again>Continuer à réviser</button><button class="btn" data-go="accueil">Accueil</button></div>`}
+ const r=s.res;const list=s.ans.filter(a=>!onlyErr||!a.ok);
+ const hs=S.hist.filter(h=>h.m===s.mode&&(s.mode==='exam'||h.ch===s.ch));const a=avg(hs.map(h=>h.s20));
+ return `<div class="card score"><span class="muted">${s.mode==='exam'?'Examen blanc':'QCM chapitre '+s.ch}</span><b>${fmt(r.s20)}<small style="font-size:.4em">/20</small></b>
+ <span>${r.ok} bonne${r.ok>1?'s':''} · ${r.ko} fausse${r.ko>1?'s':''}${s.mode==='exam'?' · '+r.sk+' passée'+(r.sk>1?'s':''):''}</span><p class="small muted" style="margin:8px 0 0">Ta moyenne sur ce type de QCM : ${fmt(a)}/20 (${hs.length} essai${hs.length>1?'s':''})</p></div>
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-redo>Refaire</button><button class="btn" data-go="accueil">Accueil</button></div>
+ <div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><h2 style="margin:0">Correction</h2><button class="chip" aria-pressed="${onlyErr}" data-onlyerr>Erreurs seulement</button></div>
+ ${list.length?list.map(a=>{const x=BY[a.id];return `<div class="rev"><div class="t">${esc(x.q)}</div>
+ ${a.skip?`<div class="a muted">Passée</div>`:a.ok?'':`<div class="a ko">✗ ${esc(x.o[a.ord[a.pick]])}</div>`}
+ <div class="a ok">✓ ${esc(x.o[0])}</div><div class="e">${esc(x.e)}</div></div>`}).join(''):'<p class="muted">Aucune erreur, bravo.</p>'}</div>`}
+
+/* ---------- stats ---------- */
+function vStats(){const H_=tests();const EX=H_.filter(h=>h.m==='exam');const all=allIds();
+ const by=m=>avg(H_.filter(h=>h.m===m).map(h=>h.s20));
+ const worst=all.filter(id=>card(id)&&card(id).ko>0).sort((a,b)=>(card(b).ko-card(b).ok*.5)-(card(a).ko-card(a).ok*.5)).slice(0,8);
+ return `<div class="sec" style="margin-top:0"><h2>Mes scores</h2>
+ <div class="card hero">${dial(by('exam'))}<div class="kv">
+ <div><span>Examens blancs faits</span><b>${EX.length}</b></div>
+ <div><span>Dernier examen</span><b>${EX.length?fmt(EX[EX.length-1].s20)+'/20':'—'}</b></div>
+ <div><span>Meilleure note</span><b>${EX.length?fmt(Math.max(...EX.map(h=>h.s20)))+'/20':'—'}</b></div>
+ <div><span>Moins bonne note</span><b>${EX.length?fmt(Math.min(...EX.map(h=>h.s20)))+'/20':'—'}</b></div></div></div>
+ <p class="small muted">La moyenne ne compte que les examens blancs (20 questions, points négatifs). Les QCM par chapitre ont leur propre moyenne plus bas ; l'entraînement n'est jamais noté.</p></div>
+ <div class="sec"><h2>Évolution des examens</h2><div class="card">${EX.length>=2?`<div class="fig"><svg id="chart" role="img" aria-label="Évolution des notes"></svg></div><div class="legend"><span>— ligne pointillée : 10/20</span></div>`:'<p class="muted" style="margin:0">Fais au moins deux examens blancs pour voir ta courbe.</p>'}</div></div>
+ <div class="sec"><h2>Par chapitre</h2><div class="list">${CHAPS.map(c=>{const ids=chapIds(c.n),k=counts(ids),hs=H_.filter(h=>h.m==='chap'&&h.ch===c.n);return `<div class="card" style="padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:8px"><b>${c.n}. ${esc(c.t)}</b><span class="small muted" style="white-space:nowrap">${hs.length?fmt(avg(hs.map(h=>h.s20)))+'/20':'—'}</span></div>${masteryBar(ids)}<div class="small muted" style="margin-top:6px">${k.acq}/${ids.length} acquises · ${k.rev} à revoir · ${k.new} jamais vues</div></div>`}).join('')}</div>${LEG}</div>
+ ${worst.length?`<div class="sec"><h2>Mes pièges</h2><p class="muted" style="margin-top:-4px">Les questions que tu rates le plus.</p>${worst.map(id=>{const x=BY[id],c=card(id);return `<div class="rev"><div class="t">${esc(x.q)}</div><div class="a ok">✓ ${esc(x.o[0])}</div><div class="e">Ratée ${c.ko} fois · réussie ${c.ok} fois</div></div>`}).join('')}<button class="btn full" data-trainweak>S'entraîner sur ces questions</button></div>`:''}
+ <div class="sec"><h2>Historique des examens</h2>${EX.length?`<div class="hist">${EX.slice().reverse().slice(0,40).map(h=>`<div><span>${h.m==='exam'?'Examen blanc':'Chapitre '+h.ch} <span class="muted small">· ${dateFr(h.t)}</span></span><b>${fmt(h.s20)}/20</b></div>`).join('')}</div>`:'<p class="muted">Aucun examen blanc pour l\'instant.</p>'}</div>
+ <div class="sec"><button class="btn full" data-reset>Remettre à zéro ma progression</button></div>
+ <div class="sync">${esc(syncMsg)}</div>`}
+
+function drawChart(){const s=$('#chart');if(!s)return;const H_=tests().filter(h=>h.m==='exam').slice(-20);const w=s.clientWidth,h=s.clientHeight;if(!w)return;
+ const pl=30,pr=10,pt=10,pb=22,X=i=>pl+(H_.length<2?0:i*(w-pl-pr)/(H_.length-1)),Y=v=>pt+(1-Math.max(-2,Math.min(20,v))/20)*(h-pt-pb);
+ let g='';[0,10,20].forEach(v=>{g+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===10?'stroke-dasharray="4 4"':''}/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`});
+ g+=`<polyline fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.5" points="${H_.map((x,i)=>X(i)+','+Y(x.s20)).join(' ')}"/>`;
+ H_.forEach((x,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(x.s20)}" r="5" fill="${x.m==='exam'?'var(--robe)':'var(--selb)'}"/>`});
+ g+=`<text x="${pl}" y="${h-4}" font-size="11" fill="var(--mute)">${w<420?'':'les plus anciens'}</text><text x="${w-pr}" y="${h-4}" text-anchor="end" font-size="11" fill="var(--mute)">dernier</text>`;
+ s.innerHTML=g}
+const ro=new ResizeObserver(drawChart);
+
+function modal(html){$('#modal').innerHTML=html?`<div class="modal"><div class="card">${html}</div></div>`:''}
+
+function render(){
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===view||(view==='fiche'&&b.dataset.go==='fiches')?'page':'false'));
+ const sub={accueil:'Révisions — 6 chapitres',fiches:'Fiches de révision',fiche:'Fiche',entrainement:'Entraînement sans note',tests:'QCM notés',stats:'Mes scores',quiz:'En cours',result:'Résultat'}[view];$('#sub').textContent=sub||'';
+ app.innerHTML=view==='accueil'?vHome():view==='fiches'?vFiches():view==='fiche'?vFiche(param):view==='entrainement'?vTrain():view==='tests'?vTests():view==='stats'?vStats():view==='quiz'?vQuiz():vResult();
+ const ch=$('#chart');if(ch){ro.disconnect();ro.observe(ch);drawChart()}}
+
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go)return go(d.go);
+ if(d.fiche)return go('fiche',+d.fiche);
+ if(d.act==='quick'){trainSel=new Set([1,2,3,4,5,6]);return start('train')}
+ if(d.act==='exam')return start('exam');
+ if(d.act==='tests')return go('tests');
+ if(d.act==='fiches')return go('fiches');
+ if(d.act==='train')return go('entrainement');
+ if(t.id==='resume'){view=sess.done?'result':'quiz';return render()}
+ if(d.trainch)return start('train',+d.trainch);
+ if(d.chap)return start('chap',+d.chap);
+ if(d.tch){const n=+d.tch;trainSel.has(n)?trainSel.delete(n):trainSel.add(n);return render()}
+ if(d.tall){trainSel=d.tall==='1'?new Set([1,2,3,4,5,6]):new Set();return render()}
+ if(d.tlen){trainLen=+d.tlen;return render()}
+ if(d.start)return start('train');
+ if(d.opt!=null)return answer(+d.opt);
+ if('next' in d)return next();
+ if('valid' in d)return next(false);
+ if('skip' in d)return next(true);
+ if('quit' in d){if(sess.mode==='train'||!sess.ans.length){sess.done=true;return go('accueil')}
+  return modal(`<p style="margin-top:0"><b>Quitter ce QCM ?</b><br>Il ne sera pas noté.</p><div class="row"><button class="btn pri" data-mq="1">Quitter</button><button class="btn" data-mq="0">Continuer</button></div>`)}
+ if('again' in d)return start('train',sess.mode==='train'&&sess.ch?sess.ch:null);
+ if('redo' in d)return start(sess.mode,sess.ch);
+ if('onlyerr' in d){onlyErr=!onlyErr;return render()}
+ if('trainweak' in d){const all=allIds();const worst=all.filter(id=>card(id)&&card(id).ko>0).sort((a,b)=>(card(b).ko-card(b).ok*.5)-(card(a).ko-card(a).ok*.5)).slice(0,8);
+  sess={mode:'train',ch:null,queue:shuffle(worst).map(id=>({id,ord:shuffle([0,1,2,3])})),i:0,ans:[],picked:null,revealed:false,done:false,requeue:{}};view='quiz';render();return window.scrollTo(0,0)}
+ if('reset' in d)return modal(`<p style="margin-top:0"><b>Tout effacer ?</b><br>Notes, historique et niveau de chaque question seront supprimés.</p><div class="row"><button class="btn pri" data-mr="1">Effacer</button><button class="btn" data-mr="0">Annuler</button></div>`);
+});
+$('#modal').addEventListener('click',e=>{const t=e.target.closest('button');if(!t){if(e.target.classList.contains('modal'))modal('');return}
+ if(t.dataset.mq){modal('');if(t.dataset.mq==='1'){sess.done=true;go('accueil')}}
+ if(t.dataset.mr){modal('');if(t.dataset.mr==='1'){S={cards:{},hist:[],upd:0};save();render()}}});
+document.addEventListener('keydown',e=>{if(view!=='quiz')return;const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0)answer(k%4);if(e.key==='Enter'){const b=$('[data-next],[data-valid]');if(b&&!b.disabled)b.click()}});
+
+const h0=location.hash.slice(1);if(['fiches','entrainement','tests','stats'].includes(h0))view=h0;
+render();
+
+/* sync compte Claude (facultatif) */
+(async()=>{try{if(!window.claude||!claude.use)return;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const uid=await u.id();if(!uid)return;
+ db=d;docRef=db.collection('data/users/'+uid).doc('progress');
+ const snap=await docRef.get();let v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
+ if(v&&v.state){const r=JSON.parse(v.state);if(r&&r.cards&&(r.upd||0)>(S.upd||0)){S=r;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(view!=='quiz')render()}else if((S.upd||0)>(r.upd||0))save()}
+ else if(S.upd)save();
+ syncMsg='Progression synchronisée avec ton compte Claude (téléphone et ordi)';const el=$('.sync');if(el)el.textContent=syncMsg;
+}catch(e){}})();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
